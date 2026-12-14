@@ -2,10 +2,16 @@
 
 How much information about signs survives a change of basis? The motivating table consists of integers $r$ for which $N-r$ is prime, grouped by an observable such as a large prime divisor. A hit has sign $(-1)^{\Omega(r)}$. All objects in the first note can also be built from an arbitrary finite signed table.
 
+## Working papers
+
+1. **Simultaneous slice-rank losses at several primes** · [PDF](papers/slice.pdf) · [LaTeX](papers/slice.tex). A characteristic-zero semistability argument gives an integral bound with varying congruence depths and tensor powers. It applies to a tensor of reflected prime counts for each sufficiently large even target. All complements in this tensor are composite. Sections 1–3 rely on classical invariant theory, and Section 4 uses classical prime distribution theorems. This is a paper proof with no unproved arithmetic hypothesis. It is not externally refereed.
+
+Build each paper from its directory with Tectonic 0.17 or XeLaTeX with the standard AMS and fontspec packages. Run XeLaTeX twice for references. All citations are included in the source.
+
 ## Results and status
 
 * [Reference tensors for counting opposite signs](notes/reference-tensors.md) proves an orbit classification for a specific family, a fixed-support rank test, two-sided matching inequalities and a deterministic obstruction to uniformity on primorials. The proofs are elementary. The general methods are classical and no claim of priority is made.
-* [Lean sources](lean/) formalize six statements within this note, as detailed below.
+* [Lean sources](lean/) include six formal statements from that note and an arithmetic counting lemma from the determinant paper, as detailed below.
 * [Finite tests](experiments/reference.py) check projective triples, profile decoding and reflected counts. They do not establish an asymptotic estimate.
 
 The distinction among detecting a sign, measuring an imbalance, and independently proving cancellation is central. No solution of strong Goldbach or general sieve parity claim is offered.
@@ -28,6 +34,14 @@ There are 13,104 profile/field cases for 1–3 rows over the fields of orders 2,
 
 The cutoffs $y$ are respectively 13, 17 and 3. The final two rows have equal total counts but different matching capacities. Pairs include the class with no factor above $\sqrt N$.
 
+For the determinant paper run the separate test below.
+
+~~~sh
+python -B experiments/determinants.py
+~~~
+
+It checks the valuation bound for the 4,896 small cubes on which the degree-four contraction is nonzero, evaluates a common-copy witness using the 576 Latin squares of order four, and checks 425,738 local character entries over 14 moduli. The last test concerns the finite residue model including principal characters, without estimating a prime distribution error.
+
 ### Formal scope
 
 In a prepared Mathlib checkout for Lean 4.36.0, run the following command using the absolute path to this repository. The script does not fetch or modify the dependency environment.
@@ -40,6 +54,7 @@ Alternatively provide an explicit Lean binary as the script's first argument wit
 
 * [Matching.lean](lean/Matching.lean) proves the per-row identity and its sum over a finite set with integer entries. Realizing pairs by an injection is explained in the note.
 * [RankLock.lean](lean/RankLock.lean) proves label independence over the rationals, the exact rank of the diagonal-slot flattening indexed by present row/color labels, invariance under invertible pre- and postcomposition, and primality of a rough multiplier greater than one and at most the square of the cutoff.
+* [Occupation.lean](lean/Occupation.lean) sums the slot bounds in the proof of Theorem 1.1 of the determinant paper. The invariant-theoretic input and the analytic application are not formalized.
 * The verifier checks the printed dependency list of every named theorem against the standard Lean axioms of propositional extensionality, choice and quotient soundness. The full orbit classification, real inequalities and analytic implications are paper arguments.
 
 ## Attribution

@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fancyhdr}
+\usepackage[no-math]{fontspec}
+\usepackage[hidelinks,pdfauthor={},pdfcreator={Tectonic}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sr}{sr}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\tr}{tr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\small Parity tensors\quad Working paper \quad 14 December 2026}
+\fancyfoot[R]{\small\thepage}
+\fancyhead[R]{\small v1}
+\setlength{\emergencystretch}{2.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\author{}
+\date{14 December 2026 \enspace · \enspace Working paper, version 1}
+\fancyhead[L]{\small Simultaneous slice-rank losses}
+\title{Simultaneous slice-rank losses at several primes\\[4pt]
+\large A determinant argument and an application to reflected prime counts}
+\makeatletter
+\renewcommand{\maketitle}{%
+ \thispagestyle{plain}\begin{center}
+ {\LARGE\bfseries \@title\par}\vspace{7pt}
+ {\small\@date\par}
+ \end{center}\vspace{5pt}}
+\makeatother
+\DeclareMathSizes{12}{10.95}{8}{6}
+\DeclareMathSizes{14.4}{10.95}{8}{6}
+\DeclareMathSizes{17.28}{10.95}{8}{6}
+\DeclareMathSizes{9}{10}{7}{5}
+\begin{document}
+\maketitle
+\begin{abstract}
+For a semistable integral three-tensor we give an explicit bound on a weighted sum of slice-rank deficits at distinct primes. The congruence depth and the tensor power may vary with the prime. A single integral invariant measures all the deficits. We also prove a dimension-independent sufficient condition for semistability near the diagonal tensor and apply the bound to an integer tensor of multiplicative residue counts at each sufficiently large even target. The counting tensor uses composite complements throughout. Its large ranks therefore carry no conclusion about the existence of a Goldbach representation.
+\end{abstract}
+
+\section{Statement and context}
+Write $V_D=(\C^D)^{\otimes3}$, with its standard Hilbert norm $\norm{\cdot}_2$. A tensor is \emph{semistable} if zero is outside the closure of its orbit under $\SL_D(\C)^3$. A slice is a vector on one leg tensored with an arbitrary tensor on the other two. The slice rank $\sr$ is the least number in a sum of slices, allowing all three directions. We group corresponding legs when taking tensor powers.
+
+\begin{theorem}\label{th:loss}
+Let $D\ge1$ and let $C\in(\Z^D)^{\otimes3}$ be semistable over $\C$. For each prime $p$ in any finite set, choose positive integers $n_p,h_p$ and an integral tensor $Z_p$ with
+\[
+ C^{\otimes n_p}\equiv Z_p\pmod{p^{h_p}},\qquad
+ s_p=\sr_{\C}(Z_p).
+\]
+For any positive common multiple $L$ of the $n_p$, put $d=D^L$. Then
+\begin{equation}\label{eq:loss}
+ \sum_p\frac{h_p}{n_p}\left(1-\frac{s_p}{D^{n_p}}\right)\log p
+ \le \log\norm C_2 + \frac{3\log(d!)}{2dL}
+ \le \log\norm C_2+\frac32\log D .
+\end{equation}
+\end{theorem}
+
+The rightmost bound allows the supremum over the data separately at each prime, followed by a sum over all primes. Indeed all terms are nonnegative, and one may first approximate the suprema on a finite set. Multiple approximations at the same prime cannot be added. Slice expressions over $\Z/p^h\Z$ are allowed by lifting every vector and matrix in the expression separately. There is no size requirement on those lifts.
+
+The argument uses well-established invariant theory. The null cone, alternating contractions and their use in tensor scaling are discussed in \cite{BGO}. The relation between semistability and maximal slice rank under tensor powers is developed in \cite{CLZ}. See also the recent preprint \cite{Barez} for a broader product problem over arbitrary fields. We use only the complex case and give the power argument below. The height comparison and factorial constants have close antecedents in arithmetic invariant theory, in particular the fundamental formula and the minimum-height bound of Maculan \cite[Theorems 1.6 and 1.11]{Mac}. The concrete point here is to count how often a low-slice-rank input may occupy each position in a common contraction. We make no claim that the general height principle is new or that \eqref{eq:loss} could not be recovered from that theory.
+
+\section{One nonzero integer}
+We use two standard characteristic-zero facts. The null cone of a complex reductive linear action is the common zero set of all homogeneous invariants of positive degree. For the three special linear groups on $V_d$, the invariants of degree $e$ are spanned by diagonal evaluations of the multilinear contractions below. This follows by polarization and the first fundamental theorem for special linear groups, applied separately on each leg \cite[Lemma 3.9 and Section 3]{BGO}. In degree $e$ one needs $d\mid e$. On each leg partition the $e$ argument slots into ordered groups of $d$. On pure tensors take a determinant for each group on each leg, multiply all the determinants, then extend multilinearly. The three partitions may differ. In particular the contractions have integral coefficients in the standard bases.
+
+\begin{lemma}\label{lem:power}
+If $C$ is semistable then $C^{\otimes L}$ is semistable under the larger groups $\SL_{D^L}(\C)^3$.
+\end{lemma}
+\begin{proof}
+Minimize the norm on the ordinary orbit closure. A bounded minimizing sequence has a convergent subsequence with nonzero limit $Y$. Write
+$L_H=H_1\otimes I\otimes I+I\otimes H_2\otimes I+I\otimes I\otimes H_3$.
+Differentiating along $\exp(tL_H)$ for traceless Hermitian $H_j$ gives $\langle Y,L_H Y\rangle=0$. Equivalently, each one-leg marginal, the matrix $MM^*$ of that flattening $M$, is $(\norm Y_2^2/D)I$. Tensor powers preserve this scalar-marginal property.
+
+For any nonzero tensor $U$ with scalar marginals, polar decomposition reduces a local special linear transformation to $\exp(L_H)$ followed by a unitary. Since $e^{2x}\ge1+2x$, the squared norm cannot decrease. Thus $U$ is semistable. Apply this to $Y^{\otimes L}$. It lies in the enlarged orbit closure of $C^{\otimes L}$ since $\det(g^{\otimes L})=(\det g)^{LD^{L-1}}$. Any invariant nonzero on the former has the same value on the latter.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{th:loss}]
+By Lemma \ref{lem:power} choose one contraction $\Phi$ in some degree $e$ such that
+\[
+ I=\Phi(C^{\otimes L},\ldots,C^{\otimes L})\ne0 .
+\]
+This is a nonzero integer. As a multilinear form its coefficient array, after reordering, is a product of $3e/d$ alternating arrays of norm $\sqrt{d!}$. Hence
+\begin{equation}\label{eq:arch}
+ \log|I|\le eL\log\norm C_2+\frac{3e}{2d}\log(d!).
+\end{equation}
+
+Fix one $p$ and abbreviate its parameters by $n,h,s,Z$. In each of the $e$ arguments write
+\[
+ C^{\otimes L}=(Z+p^h E)^{\otimes L/n},\qquad E\text{ integral}.
+\]
+Expand the $eL/n$ binary choices. For a nonzero term, at any one fixed position among the $L/n$ blocks, let $u$ be the number of slots using $Z$. We claim
+\begin{equation}\label{eq:occupation}
+ u\le es/D^n.
+\end{equation}
+Take a complex slice expression for $Z$ with $s_j$ slices on leg $j$, $\sum s_j=s$. Refine the term by this expression at the chosen position and by pure tensor expansions elsewhere. At least one refined term survives. The vectors belonging to slices oriented along $j$ all have their $j$-th large leg in a subspace of dimension at most $s_jD^{L-n}$. Each of the $e/d$ determinant blocks on that leg accommodates at most this many such columns. Assign each of the $u$ slots to its slice orientation. Summing the bounds proves \eqref{eq:occupation}. The complex refinement is used to detect a zero. The unrefined binary terms remain integral.
+
+Apply this argument to every position of the same term. There must be at least $(eL/n)(1-s/D^n)$ error blocks. Thus
+\[
+ v_p(I)\ge h(eL/n)(1-s/D^n).
+\]
+The integer $I$ is common to all primes. Sum after multiplication by $\log p$, use \eqref{eq:arch}, and divide by $eL$. Finally $\log(d!)\le d\log d$.
+\end{proof}
+
+\begin{remark}
+The coefficient of the height is sharp in a growing-dimensional near-diagonal family. Write $\Delta_D=\sum_i e_i^{\otimes3}$ and $C=B\Delta_D+\iota^{\otimes3}$ where $\iota$ is the all-ones vector, for a positive squarefree $B$ with $\log D=o(\log B)$ and $D\to\infty$. Then the next theorem applies to $C/B$. At every $p\mid B$ there is a rank-one lift, so the sum is at least $(1-1/D)\log B$ while $\log\norm C_2+\frac32\log D=(1+o(1))\log B$. This is a statement about general integral tensors.
+\end{remark}
+
+
+\section{A uniform neighborhood of the diagonal}
+\begin{theorem}\label{th:stable}
+For all $D\ge1$ and $E\in V_D$ with $\norm E_2\le10^{-3}$, the tensor $\Delta_D+E$ is semistable.
+\end{theorem}
+
+\begin{proof}
+Write $\Delta=\Delta_D$ and $\epsilon=10^{-3}$. On triples $X$ of matrices use the square root of the sum of their squared Hilbert--Schmidt norms, denoted by $\norm X$. Then $\norm{L_X}_{\rm op}\le\sqrt3\norm X$. The following normalization keeps the radius independent of $D$.
+
+\paragraph{Removing repeated indices.}
+Let $\mathcal T$ be the span of coordinates with at least two equal indices and let $\Pi$ be its orthogonal projection. On the complex space of triples $X$ with identical diagonals the map $JX=L_X\Delta$ is an isomorphism onto $\mathcal T$, with
+$\norm X\le\norm{JX}_2\le\sqrt3\norm X$.
+Indeed, every off-diagonal entry occupies a separate coordinate, and the three copies of each diagonal entry add. On the ball $\norm X\le2\epsilon$ set
+\[
+ Y(X)=e^{L_X}(\Delta+E)-\Delta-JX.
+\]
+Writing $t=\sqrt3\norm X$, the power series gives
+\[
+ \norm{Y(X)}_2\le e^t\epsilon+\tfrac12te^t\sqrt3\norm X<2\epsilon .
+\]
+In the terms of order at least two acting on $\Delta$ one first applies $L_X$ and bounds $JX$, avoiding a factor $\sqrt D$. The continuous map $X\mapsto-J^{-1}\Pi Y(X)$ takes the ball into itself. A Brouwer fixed point gives $e^{L_X}(\Delta+E)=\Delta+Z$ with $Z\perp\mathcal T$, $\norm Z_2\le2\epsilon$. General invertible local maps preserve semistability since each is a scalar times a special linear map over $\C$.
+
+\paragraph{Minimizing modulo a stabilizer.}
+In the real space $\mathfrak h$ of triples of traceless Hermitian matrices let $\mathfrak a$ be the diagonal triples with pointwise sum zero. Its orthogonal complement $\mathfrak b$ consists of the triples in $\mathfrak h$ with identical diagonals. In particular $\norm{L_H\Delta}_2\ge\norm H$ on $\mathfrak b$. The group of local maps $A=\exp(\mathfrak a)$ fixes $\Delta$ and preserves $\mathcal T^\perp$. Take $r=1/32$ and minimize
+\[
+ F(H,Z')=\norm{e^{L_H}(\Delta+Z')}_2^2
+\]
+on the compact set $H\in\mathfrak b$, $\norm H\le r$, $Z'\in\overline{A Z}$, $\norm{Z'}_2\le r$. The closure is Euclidean. On the spectral interval $|u|\le\sqrt3 r$ one has $e^{2u}\ge1+2u+u^2$ by Taylor's theorem. Tracelessness and orthogonality give
+$\langle \Delta,L_H\Delta\rangle=\langle Z',L_H\Delta\rangle=0$.
+Writing $z=\norm{Z'}_2$ gives
+\begin{align*}
+ F(H,Z')&\ge D+z^2-2\sqrt3\norm H z^2
+      +(1-\sqrt3 z)^2\norm H^2\\
+ &\ge D+\tfrac12(z^2+\norm H^2).
+\end{align*}
+Since $F(0,Z)\le D+4\epsilon^2<D+r^2/2$, neither norm constraint binds at a minimizer. The orbit $AZ$ need not be closed.
+
+\paragraph{Full stationarity.}
+At a minimizer put $U=e^{L_H}(\Delta+Z')$. Vary along $(H+tB,e^{tL_S}Z')$ with $B\in\mathfrak b$ and $S\in\mathfrak a$. This is allowed for small $t$ of either sign as the closure is invariant under $A$. The derivative of the tensor is $L_K U$, with the following operations on each of the three matrices separately.
+\[
+ K=\int_0^1 e^{vH} B e^{-vH}\,dv+e^H S e^{-H}.
+\]
+This follows by differentiating the exponential series. The traceless Hermitian part $K_{\rm h}$ satisfies
+\[
+ \norm{K_{\rm h}-(B+S)}
+ \le(e^{2r}-1)(\norm B+\norm S)
+ \le\sqrt2(e^{2r}-1)\norm{B+S}.
+\]
+Indeed the commutator with $H$ has operator norm at most $2r$ on triples in the Hilbert--Schmidt norm. The last coefficient is strictly below 1. Thus $B+S\mapsto K_{\rm h}$ is a linear isomorphism on $\mathfrak h$. Stationarity forces $\langle U,L_TU\rangle=0$ for every $T\in\mathfrak h$, since the skew-Hermitian part contributes zero to the real derivative. All marginals are scalar and $\norm U_2^2\ge D$. The polar decomposition argument in Lemma \ref{lem:power} proves semistability of $U$. An invariant nonzero at $U$ is nonzero at $\Delta+Z$, whose special linear orbit closure contains $U$. This finishes the proof.
+\end{proof}
+
+\section{A tensor of reflected prime counts}
+Throughout this section $N$ is a sufficiently large even integer, $l=\log N$, and $0<\delta<1/4$ and $a>1$ are fixed. Put
+\[
+ M=\lfloor N^\delta\rfloor,\quad R=N/(3M^2),\quad
+ \mathcal I=(M,6M/5]\cap\PP,\quad
+ \mathcal J=(R,11R/10]\cap\N .
+\]
+Here $\PP$ is the set of rational primes. Put $A_{mnr}=\ind_{\PP}(N-mnr)$ on the indicated box, allowing $m=n$. Choose any prime $q\in[l^a,2l^a]$ not dividing $N$. One exists since the product of the primes in this interval exceeds $N$ by the prime number theorem. For $G=\F_q^\times$ let $U_{uvw}$ count hits with residues $(u,v,w)\in G^3$, discarding nonunits. For $i,j,k\in G\setminus\{1\}$ define an integral tensor of dimension $D=q-2$ by
+\begin{equation}\label{eq:compression}
+ C_{ijk}=\sum_{u,v,w\in G}
+  (\ind_{u=i}-\ind_{u=1})(\ind_{v=j}-\ind_{v=1})(\ind_{w=k}-\ind_{w=1})U_{uvw}.
+\end{equation}
+
+\begin{theorem}\label{th:prime}
+Uniformly in these $q$, the tensor \eqref{eq:compression} is semistable over $\C$ for all sufficiently large $N$. In particular
+\[
+ \sum_p\left(1-\frac{\sr_{\F_p}(C\bmod p)}D\right)\log p
+ \le \log N+O_{\delta,a}(\log\log N).
+\]
+The full weighted bound of Theorem \ref{th:loss} has the same upper bound.
+\end{theorem}
+
+We give details of the character calculation because including the principal character without changing the main term would give an incorrect formula. Extend multiplicative characters by zero on nonunits, including the principal character $\chi_0$. Let
+\[
+ V=\int_M^{6M/5}\int_M^{6M/5}\int_R^{11R/10}
+ \frac{dt\,dv\,du}{\log u\log v\log(N-uvt)}
+ \asymp_\delta N/l^3 .
+\]
+\begin{lemma}\label{lem:fourier}
+For all characters $\chi,\psi,\rho$ of $G$ and each fixed $B>0$,
+\begin{align*}
+ \sum_{m,n\in\mathcal I,\,r\in\mathcal J}A_{mnr}\chi(m)\psi(n)\rho(r)
+ &=V\ind_{\chi=\psi=\rho}
+ \left(\ind_{\rho=\chi_0}-\frac{\rho(N)}{q-1}\right)
+ +O_{\delta,a,B}(Nl^{-B}).
+\end{align*}
+\end{lemma}
+\begin{proof}
+We use the classical maximal Bombieri--Vinogradov theorem for primes in reduced classes and the Siegel--Walfisz theorem \cite{IK,MV}. Explicitly, if $E(N;d)$ denotes the maximum discrepancy of the prime count from $\Li(t)/\varphi(d)$ over reduced classes and $2\le t\le N$, then $\sum_{d\le N^{1/2-\kappa}} E(N;d)\ll_{\kappa,B} Nl^{-B}$ for every fixed $\kappa,B>0$. For a modulus at most a fixed power of the logarithm the corresponding individual bound has arbitrary logarithmic saving. These forms follow from their von Mangoldt versions by removing prime powers and partial summation, splitting off an initial power-sized segment if necessary.
+
+Write $d=mn$. Rows with $(d,N)>1$ have no hits, as the candidate prime is at least $0.472N$ and has a divisor $m$ or $n$. Only $O_\delta(1)$ distinct primes exceeding $M$ divide $N$, so restoring their rows to a bounded-weight main term costs $O_\delta(MR)=O_\delta(N/M)$. In the other rows $q<M$, and $r\equiv c\bmod q$ gives the progression $N-dc\bmod dq$ for the prime. Among units $c$ only $N/d$ is excluded. Summing these progressions with weight $\rho(c)$ yields
+\[
+ \frac d{\varphi(d)}\overline{\rho(d)}
+ \left(\ind_{\rho=\chi_0}-\frac{\rho(N)}{q-1}\right)
+ \int_R^{11R/10}\frac{dt}{\log(N-dt)}
+ +O(q(E(N;dq)+1)).
+\]
+Every $dq$ arises from at most two ordered rows and $dq\le N^{1/2-\kappa}$ for some fixed $\kappa>0$. Hence the summed discrepancy, with the factor $q$ absorbed by choosing a larger exponent, is acceptable. Endpoints cost $O(qM^2)$. Replacing $d/\varphi(d)$ by $1$ costs $O(N/M)$ even on the square rows.
+
+The two remaining character weights are $\chi\bar\rho$ and $\psi\bar\rho$. Applying Siegel--Walfisz and partial summation successively in both prime variables gives zero main term unless both weights are principal. The weight $1/\log(N-uvt)$ has uniformly bounded supremum and variation in either prime variable. Each individual error $O(Ml^{-B'})$ can be multiplied by $O(MR)$, and $B'$ can be increased at will. When both weights are principal the main integral is $V$.
+\end{proof}
+
+\begin{proof}[Proof of Theorem \ref{th:prime}]
+The nonprincipal characters form a basis of the zero-sum functions on $G$, as do $\ind_{u=i}-\ind_{u=1}$ for $i\ne1$. Thus the character array of Lemma \ref{lem:fourier} restricted to nonprincipal characters is obtained from $C$ by invertible complex transformations. Multiply third coordinates by $-\overline{\rho(N)}$ and scale the array by $(q-1)/V$. The resulting tensor is $\Delta_D+E$ with
+$\norm E_2\ll D^{3/2}q l^{3-B}=o(1)$ by taking $B$ large. The real normalization is used only over $\C$. Apply Theorem \ref{th:stable} and return to the original integral $C$. Its entries are $O(N)$ by the box size, so $\log\norm C_2\le\log N+O_a(\log\log N)$. Theorem \ref{th:loss} with the lifting observation proves both assertions.
+\end{proof}
+
+
+\section{Two consequences and a limitation}
+A comparison sequence $b_t$ has a matrix $B=(b_{md})_{m\in\mathcal I,\,d\in\mathcal I\mathcal J}$, with $\mathcal I\mathcal J$ the set of products. If $\rank_\C B=s<D$, some triple of nonprincipal characters has discrepancy
+\[
+ \abs{\sum_{m,n,r}(A_{mnr}-b_{mnr})\chi(m)\rho(n)\rho(r)}
+ \ge \frac{\sqrt{D-s}\,V}{2D(q-1)} .
+\]
+Indeed, take the matrix with row $\chi$ and column $(\rho,\rho)$ of the transform, multiplying columns by the unit phases used above. For the prime array its least singular value is at least $V/(2(q-1))$ by Lemma \ref{lem:fourier}. For the comparison array its rank is at most $s$ by grouping $nr=d$. Test the difference on an orthonormal basis of the latter kernel and use that the Frobenius norm is at most $D$ times the largest entry. These tests have a bounded first coefficient and a second coefficient bounded by the divisor function.
+
+Here is a geometric corollary for explicit networks. Let three output sites form a unit equilateral triangle. A resource on a finite set $S$ of planar sites is $\sum_{i=1}^{r_S}\bigotimes_{x\in S}e_{i,x}$. Allow products of such resources, local linear maps and final contractions of all internal sites. Let $W(S)$ be half the perimeter of the convex hull, with the length convention for a segment and zero for a point. Put $B=\sum_S W(S)\log r_S$, counting repetitions. For a nonzero output $Z$ the three flattening ranks $r_j$ obey
+\[
+ \tfrac12\sum_{j=1}^3\log r_j\le B,\qquad
+ \sr(Z)\le\min_j r_j\le e^{2B/3}.
+\]
+To see this, cut at radius $0<t<1/2$ about output $x_j$. Only crossing resources contribute to the logarithmic matrix-rank bound across this cut. Integrating in $t$ charges each resource $\log r_S$ times the oscillation on $S$ of $f_j(x)=(1/2-|x-x_j|)_+$. The sum of the three oscillations is at most $W(S)$. For one positive maximum this follows from the diameter. For two, their sum is at most the distance between maximizing points by the triangle inequality. For three, add the three pairwise bounds and divide by two, then use monotonicity of convex perimeter. This proves the claim. A sum of network outputs has slice rank bounded by the sum of the individual bounds. These are bounds for specified constructions, with no assumption about an abstract spectral characterization of all networks.
+
+Finally $mnr$ is composite for every hit used here. Neither a large rank nor a lower bound on network cost in this example supplies a prime complement. Any application to the individual binary prime problem would need an additional argument sensitive to this distinction.
+
+\section*{Provenance and status}
+This is a working paper in the \href{https://github.com/xiaowang52421/parity-tensors}{Parity tensors repository}. OpenAI Codex participated substantially in the research, derivations, literature searches, drafting and verification. The arguments are offered for independent checking. They have not undergone external peer review. No individual authorship, institutional endorsement or claim of priority is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{BGO} P. B\"urgisser, A. Garg, R. Oliveira, M. Walter and A. Wigderson,
+\emph{Alternating minimization, scaling algorithms, and the null-cone problem from invariant theory}, 2017 preprint, \href{https://arxiv.org/abs/1711.08039}{arXiv:1711.08039}.
+\bibitem{CLZ} M. Christandl, V. Lysikov and J. Zuiddam,
+\emph{Weighted slice rank and a minimax correspondence to Strassen's spectra}, J. Math. Pures Appl. 172 (2023), 299--329, \href{https://arxiv.org/abs/2012.14412}{arXiv:2012.14412}.
+\bibitem{Barez} S. Barez, \emph{Tensor semistability and asymptotic slice rank over arbitrary fields}, 2026 preprint, \href{https://hexagonmath.org/pdf/2612.01299v1}{Hexagon 2612.01299v1}. Context only.
+\bibitem{Mac} M. Maculan, \emph{Height on GIT quotients and Kempf--Ness theory}, 2014 preprint, \href{https://arxiv.org/abs/1411.6786}{arXiv:1411.6786}.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, 2004.
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge University Press, 2007.
+\end{thebibliography}
+\end{document}
