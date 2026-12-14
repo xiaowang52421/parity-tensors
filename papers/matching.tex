@@ -1,0 +1,314 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fancyhdr}
+\usepackage[no-math]{fontspec}
+\usepackage[hidelinks,pdfauthor={},pdfcreator={Tectonic}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sr}{sr}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\tr}{tr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\small Parity tensors\quad Working paper \quad 14 December 2026}
+\fancyfoot[R]{\small\thepage}
+\fancyhead[R]{\small v1}
+\setlength{\emergencystretch}{2.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\author{}
+\date{14 December 2026 \enspace · \enspace Working paper, version 1}
+\makeatletter
+\renewcommand{\maketitle}{%
+ \thispagestyle{plain}\begin{center}
+ {\LARGE\bfseries \@title\par}\vspace{7pt}
+ {\small\@date\par}
+ \end{center}\vspace{5pt}}
+\makeatother
+\DeclareMathSizes{12}{10.95}{8}{6}
+\DeclareMathSizes{14.4}{10.95}{8}{6}
+\DeclareMathSizes{17.28}{10.95}{8}{6}
+\DeclareMathSizes{9}{10}{8}{6}
+\DeclareMathSizes{10}{10}{8}{6}
+\fancyhead[L]{\small Matching reflected primes}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\mc}{\mathcal R}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\U}{\mathcal U}
+\newcommand{\eps}{\varepsilon}
+\title{Matching reflected primes by changing\\a minimal number of prime factors}
+\begin{document}
+\maketitle
+\begin{abstract}
+For even $N$ let $N/3<r\le N/2$ with $N-r$ prime. We match opposite Liouville signs while keeping all prime valuations outside selected bands, an interval cell and a residue class. After dividing by the gcd, each matched pair consists of one prime and a product of two distinct primes. For $b$ selected bands with a doubling of logarithmic endpoints, the minimum unmatched fraction lies between $(1-o(1))2^{-b}$ and $O((1+b)2^{-b})$ for almost all even targets. The upper bound uses an averaged estimate for a marked prime, a weighted matching argument and control of the moving endpoints. It makes no assertion for an arbitrary prescribed target.
+\end{abstract}
+
+\section{What a match must preserve}
+Write $\pr$ for the primes and $\lambda(r)=(-1)^{\Omega(r)}$, with multiplicity. Given even $N$, set
+\[
+ \mc_N=\{r\in\N:N/3<r\le N/2,\ N-r\in\pr\},\quad K=\#\mc_N,\quad L_N=\log N .
+\]
+Fix $0<\kappa<\vartheta<1$ and $A,E>0$. Start at $v_1=L_N^\kappa$, double successively and keep all bands
+\[
+ \pr_i=\{p\in\pr:v_i<\log p\le 2v_i\},\qquad 2v_i\le L_N^\vartheta.
+\]
+Select any $b$ of them and call their union $\mathcal B$. Choose an integer $1\le l\le L_N^A$ and partition the window into at most $L_N^A$ intervals. A match uses two different members of $\mc_N$ in the same interval and residue class modulo $l$. In either order they must have the form
+\begin{equation}\label{edge}
+ r=gq,\qquad s=gpq',\qquad
+ p,q,q'\in\mathcal B\ \text{distinct},\qquad (g,pqq')=1 .
+\end{equation}
+All these primes are larger than 3 for large $N$. Thus $g=(r,s)$ and all valuations outside $\mathcal B$ agree. Write $D_b$ for the minimum number of vertices left unmatched for the specified choices. No vertex may appear twice.
+
+\begin{theorem}\label{match}
+Outside $O_{\kappa,\vartheta,A,E}(X(\log X)^{-E})$ even $N\in(X,2X]$, simultaneously for every selection, partition and modulus as above,
+\begin{equation}\label{rate}
+ (1-o(1))2^{-b}\le D_b/K\ll (1+b)2^{-b}.
+\end{equation}
+If successive starting points instead have a fixed ratio $a>2$, still with band widths $v_i$ on the log scale, the upper bound improves to $O_a(2^{-b})$. For the whole interval $L_N^\kappa<\log p\le L_N^\vartheta$ the analogous minimum $D$ satisfies
+\[
+ (1-o(1))L_N^{-(\vartheta-\kappa)}\le D/K
+ \ll (1+\log L_N)L_N^{-(\vartheta-\kappa)}.
+\]
+\end{theorem}
+
+The implied constants may depend on the fixed parameters. The same estimates hold for the following ordered family of rows, with a further dependence on fixed $0<\delta<1/4$. Take $M=\lfloor N^\delta\rfloor$, $R=N/(3M^2)$, and index the rows by ordered pairs $i=(m,n)$ of primes $M<m,n\le6M/5$, allowing $m=n$. Its multiplier is $d_i=mn$. Hits are $(i,r)$ with $R<r\le 11R/10$ and $N-d_ir$ prime. Matches stay within a row, still using \eqref{edge} on $r,s$. Partitions may be chosen separately in each row, with the same bound on their sizes and common modulus. Now $K$ counts all hits and $D_b$ is summed over rows. In the original problem take one row with $d_i=1$.
+
+A match in \eqref{edge} changes both $\Omega$ and the number of distinct prime factors by one. This cost is minimal for opposite signs with all unselected valuations fixed. Indeed after removing the gcd neither side can be 1, since otherwise the ratio of the larger to the smaller would exceed the window ratio. Two positive factor counts of opposite parity have sum at least three. The assertion of minimality concerns individual edges, not the constant in \eqref{rate}.
+
+\paragraph{Context.}
+The distribution of selected prime divisors is a Kubilius-model calculation, related to Ford \cite{F} and Gorodetsky \cite{G}. The normalized flows below use the product principle of Harper \cite{H}. A distribution of selected divisors alone does not give a matching after \emph{every outside valuation} is frozen. Our extra input is an estimate with an absolute value for each remaining cofactor. Compare the fixed-shift estimates of Hughes \cite[Theorem 12]{Hu}. Here the reflection varies and we average over its target, so no fixed-shift theorem or unproved prime correlation estimate is invoked. We use the classical prime number theorem, Mertens' estimates, Bombieri--Vinogradov in maximum form and a standard Fourier approximation proved in \cite[Lemma 2.1]{P}. See \cite{IK} for classical background. No priority claim is made.
+
+\section{Normalized flows with changing masses}
+In disjoint finite groups of elements, choose a subset $S$ with at most $H_i$ members of group $i$. Assign mass $w(S)=\prod_{p\in S}z_p$, $z_p>0$. Join subsets differing by insertion of one element. For any vertex capacities $c$ let $\U(c)$ be their total minus twice the maximum fractional edge mass, with incident mass at each vertex at most its capacity.
+
+\begin{lemma}\label{flow}
+If $a_j$ is the mass on level $|S|=j$, then
+\[
+ \U(w)=\abs{\sum_j(-1)^j a_j}.
+\]
+On a cylinder that fixes the subset in some groups and keeps the others free, the ratio of unmatched mass to mass is the product over free groups of
+\[
+ r_i=\frac{\left|\sum_{j=0}^{H_i}(-1)^j e_j((z_p)_{p\in i})\right|}
+               {\sum_{j=0}^{H_i}e_j((z_p)_{p\in i})},
+\]
+where $e_j$ is elementary symmetric. For all capacities $\U$ is subadditive, homogeneous for nonnegative scalars and $1$-Lipschitz in $\ell^1$. Integral capacities admit an integral optimum.
+\end{lemma}
+\begin{proof}
+Level masses are log concave with interval support, and consecutive nonempty levels admit a coupling of their normalized laws supported on inclusion. Here are details of the product argument. For interval-supported nonnegative sequences log concavity is equivalent to nonnegative ordered two-rowed minors of $(a_{j-i})_{i,j\in\Z}$, by the decreasing adjacent ratios, extending by zero at the boundary. This property is preserved by convolution via Cauchy--Binet, and by deleting a terminal range of levels. All sequences used have finite support.
+
+For two systems with masses $a_i,b_j$, the first size at total size $t$ has mass proportional to $a_i b_{t-i}$. At total size $t+1$ it stochastically increases, since for $i<j$,
+\[
+ a_i b_{t-i} a_j b_{t+1-j}\ge a_j b_{t-j} a_i b_{t+1-i}.
+\]
+Sum across any cut in $i,j$. The second size increases stochastically too. Using common uniform quantiles for the two laws of the first size therefore gives $I\le I'\le I+1$. Given these sizes keep the unchanged subsystem identical and use the inclusion coupling for the subsystem that increases, sampling independently between subsystems. Start from singletons, build each group, truncate it and take products. Truncation leaves each retained level law unchanged.
+
+The alternating sum is a lower bound for leftover mass. Match along the level path toward a mode, exhausting the residual outermost level into the next one from each end until only the mode and its immediate neighbors remain. Unimodality guarantees feasibility. Match as much as possible at the mode. The residual mass has a single parity. Lift each edge mass with the normalized consecutive coupling. At each level all vertices see the same fraction of their capacity used, so the lift is feasible. The cylinder formula follows by factorization.
+
+Flows add, proving subadditivity, and scale directly. Changing one capacity upwards by $\eps$ changes the optimum edge mass by between zero and $\eps$, by trimming at that vertex. This proves the Lipschitz assertion. The graph is bipartite by parity, so integral maximum flow with vertex capacities gives an integral optimum for integral data.
+\end{proof}
+
+
+\paragraph{A moving weight.}
+For ordered groups let $R_j$ be the product of the first $j$ ratios, $R_0=1$. A frozen group with no choices has ratio one. Number the groups $1,\ldots,t$. Write $S$ also for the product of its prime elements and take $z_p=1/p$. Fix a real $y>0$, a number $v_*>0$ and an interval $I_*\subset(v_*,2v_*]$. Define
+\[
+ c_y(S)=\frac{1}{S}\,G(S),\qquad
+ G(S)=\frac{\ind_{\log(y/S)\in I_*}}{\log(y/S)}
+\]
+with zero value outside the interval. Suppose varying groups $1,\ldots,j$ changes $\log S$ by at most $\rho_j v_*$. Let $E_j$ be the states with $\log(y/S)$ within $\rho_j v_*$ of an endpoint of $I_*$. Then
+\begin{equation}\label{tilt}
+ \U(c_y)\le R_t\norm{c_y}_1+
+ \sum_{j=1}^t R_{j-1}
+  \left(\rho_j\norm{c_y}_1+\sum_{S\in E_j}c_y(S)\right).
+\end{equation}
+Indeed let $G^{[j]}$ be the minimum when groups through $j$ are allowed to vary, keeping all later ones fixed. The decomposition
+$G=G^{[t]}+\sum_{j=1}^t(G^{[j-1]}-G^{[j]})$
+is nonnegative term by term. The $j$-th difference is constant on cylinders with the first $j-1$ groups free. It is at most $\rho_j G$ off $E_j$ by the reciprocal bound with denominators at least $v_*$, and at most $G$ everywhere. Apply Lemma~\ref{flow}. Nonnegative mixtures, including integrals, obey the integrated upper bound by subadditivity and continuity in this finite-dimensional space.
+
+\section{Two arithmetic inputs}
+Write $L=\log X$. All implied constants in power savings below may depend on the fixed exponents. On either set of rows the prime arguments lie in $[0.4N,0.7N]$. The prime number theorem gives $K\asymp X/L$ in the single row. In the other family $K\asymp_\delta X/L^3$. Indeed a row with $(d_i,N)>1$ is empty. Excluding the $O_\delta(\#\{m\})$ such ordered rows, count primes in the class $N\bmod d_i$ by the maximum version of Bombieri--Vinogradov. The moduli are $\ll X^{2\delta}$ with multiplicity at most two, and the main term per row is comparable to $X/(M^2L)$. These estimates hold for each sufficiently large $N$.
+
+\begin{lemma}\label{independent}
+The set of divisors $\{p\in\mathcal B:p\mid r\}$ of a uniformly chosen hit has law within $O_C(L^{-C})$ in total variation of the independent subset law with inclusion probabilities $1/(p-1)$ for $p\nmid N$ and zero for $p\mid N$, for every fixed $C$. Hits with $p^2\mid r$ for some selected prime have proportion $O_C(L^{-C})$ as well. Both assertions hold for all sufficiently large targets, uniformly in the selection.
+\end{lemma}
+\begin{proof}
+Disabled primes dividing $N$ cannot occur. The square estimate follows by counting multiples up to $O(X/d_i)$ in each row, using $\sum_i X/d_i\ll KL$. For a test of absolute value at most one write $F(S)=\sum_{T\subseteq S}f(T)$ by subset inversion, $|f(T)|\le2^{|T|}$. Truncate to $|T|\le H=\lceil C'\log L\rceil$. When $|S|>H$ the error is bounded by
+$(1+3^{H+1})\mathrm C(|S|,H+1)$ where $\mathrm C$ denotes the binomial coefficient. Indeed each retained subset extends to one of size $H+1$. The normalized tail is bounded by
+\[
+ \ll L(1+3^{H+1})\frac{(\sum_{p\in\mathcal B}1/p)^{H+1}}{(H+1)!}
+\]
+by ignoring primality and counting multiples. The model tail has the analogous bound with $1/(p-1)$. Both prime sums are $O(\log L)$, so we can make the tails $O_C(L^{-C})$.
+
+A retained squarefree product $b_0$ satisfies $b_0\le\exp(HL_N^\vartheta)=X^{o(1)}$. All its factors are below $M$ in the multiple-row problem. For active rows and enabled primes the condition $b_0\mid r$ places the reflected prime in the unit class $N\bmod d_i b_0$. These moduli have multiplicity at most two by factorization, and are $\le X^{2\delta+o(1)}$ in the multiple-row problem and $X^{o(1)}$ otherwise. Apply maximum Bombieri--Vinogradov with sufficient log saving to absorb $2^H$ and the normalization. Each main term is the row's prime integral divided by $\varphi(d_i)$ times $1/\varphi(b_0)$. This last factor is exactly the model inclusion probability. Restore the bounded model test before replacing the sum of the row main terms by $K$. This proves the assertion.
+\end{proof}
+
+The next input uses a target average. Put $w=L^B$, $P=\prod_{p\le w}p$, $c_w=P/\varphi(P)$ and $u(n)=(\Lambda(n)-c_w\ind_{(n,P)=1})\ind_{[1,2X]}(n)$.
+\begin{lemma}\label{cofactor}
+For fixed $A_0,D,E>0$ one can choose $B$ such that except for $O(X L^{-E})$ targets,
+\begin{equation}\label{C}
+ \sum_{h\ge1}\ \sup_{I,l,z}
+ \abs{\sum_{\substack{q\in I\cap\pr\\q\equiv z\bmod l}} u(N-hq)}
+ \ll X L^{-D}.
+\end{equation}
+Here $I$ is any interval in $\exp(L^\kappa/2)<q\le\exp(2L^\vartheta)$, $1\le l\le L^{A_0}$, and $z$ any residue. All choices inside the supremum can depend on $h,N$.
+\end{lemma}
+\begin{proof}
+On a dyadic interval $(Y,2Y]$ meeting this range put $H=\lfloor2X/Y\rfloor$. Take arbitrary fixed $|b_m|\le1$ there, and $S(\alpha)=\sum b_m e^{2\pi i m\alpha}$. For any fixed $R>0$ and $B$ large we claim
+\begin{align}
+ \sum_{N\in\Z}\sum_{1\le h\le H}\abs{\sum_m b_m u(N-hm)}^2
+ &=\int_{\R/\Z}|\widehat u(\alpha)|^2\sum_{h\le H}|S(h\alpha)|^2\,d\alpha
+ \ll_R X^2Y L^{-R}. \label{ms}
+\end{align}
+Here $\widehat u$ is the finite Fourier sum with positive sign. Parseval gives the identity. For reduced $a/d$ with $|\alpha-a/d|\le d^{-2}$, expanding the square gives
+\[
+ \sum_{h\le H}|S(h\alpha)|^2
+ \ll Y\{H+(1+Y/d)(H+d\log(2d))\}.
+\]
+Indeed each nonzero difference $j$ has $O(Y)$ representations. Sum the bound $\min(H,\norm{j\alpha}_{\R/\Z}^{-1})$ for the geometric sum in blocks of $\lfloor d/2\rfloor$ consecutive differences, using spacing $1/(2d)$ on the circle. For $d=1$ use the trivial bound.
+
+Set $V=L^{R+10}$. Off the arcs with $d\le V$ and radius $2V/X$, Dirichlet approximation gives $V<d\le X/V$. The expression in braces is $\ll XL^{-R-8}$ since $Y=X^{o(1)}$ exceeds every log power and $HY\le2X$. Use $\int|\widehat u|^2\ll XL^2$. On the arcs of total measure $O(V^3/X)$ use $\sum_h |S(h\alpha)|^2\ll XY$ and $\norm{\widehat u}_\infty\ll_G XL^{-G}$ by \cite[Lemma 2.1]{P}, with $2G>R+3(R+10)+2$. That lemma uses only Siegel--Walfisz, Vaughan's estimate and truncated inclusion-exclusion. This proves \eqref{ms}.
+
+Insert the prime and residue conditions in $b_m$. For a variable subinterval use Fourier expansion on the cyclic group of size $4Y$, with $Y$ an integer power of two. Normalized coefficients are bounded independently of the interval by $O(1/(1+\min(j,4Y-j)))$. Its sum is $O(L)$. Apply the triangle inequality in the square-sum norm to the modulated $b_m$ and sum the squares over $O(L^{2A_0})$ possible residue conditions. This bounds the supremum with cost $O(L^{2+2A_0})$ in \eqref{ms}. Cauchy--Schwarz on $N\in(X,2X]$, $h\le H$, costs at most a factor $(XH)^{1/2}$ after the square root. Summing $O(L)$ dyadic intervals gives $\ll X^2 L^{2+A_0-R/2}$ in first moment. Take $R>2(D+E+A_0+5)$ and apply Markov's inequality.
+\end{proof}
+
+
+\section{Replacing the marked prime}
+Fix a target satisfying Lemma~\ref{cofactor} with $A_0=A+2$, $D=2A+40$ and the prescribed $E$. Enlarge $B$ if needed when choosing it. Reindex the selected bands in increasing order, so $v_{i+1}\ge a v_i$ with $a=2$ or the fixed larger ratio. Mertens' estimate with a prime number theorem remainder gives, for every fixed $C$,
+\[
+ \sum_{p\in\pr_i,\ p\nmid N}1/(p-1)=\log2+O_C(L^{-C}).
+\]
+Indeed the omitted divisors of $N$ above $\exp(L_N^\kappa)$ cost $O(L_N\exp(-L_N^\kappa))$. The same formula holds for all band primes with $1/p$. Under the independent model the empty probability of a band is $1/2+O_C(L^{-C})$, as the sum of squares is negligible. Hence a fraction $(1+o(1))2^{-b}$ of hits have no selected prime at all by Lemma~\ref{independent}, using $2^b\le L_N$ for large $N$. Every such hit is isolated, proving the lower bound. Discard them and the square exceptions for the upper bound.
+
+\paragraph{A unique mark and groups to freeze.}
+For a remaining hit let $t+1$ index the highest occupied band and mark its largest prime $q$. In each lower band $1\le i\le t$ put
+\[
+ s_i=\min(i,t+1-i),\qquad H_i=\lceil C_0 s_i\rceil .
+\]
+Let $F$ be the set of these bands with more than $H_i$ prime factors present. Freeze all their factors. Take $C_0$ so large that both the independent upper tail and the sum of the weights $1/S$ of subsets above the cap in band $i$ are at most $2^{-6s_i}$. This follows from the factorial tail with prime sums bounded by 2. Only the lower bands outside $F$ are free.
+
+Write $r=u_0 S q$, where $S$ is the product of all chosen factors in the free bands and $u_0$ contains the rest other than $q$. The symbol $u_0$ is an integer, distinct from the function $u$ in Lemma~\ref{cofactor}. Put $v_*=v_{t+1}$. With $u_0$ fixed, $\log q$ lies in the interval
+\[
+ I_*=\left(\max\big\{v_*,\ \max_{p\mid u_0,\ p\in\pr_{t+1}}\log p\big\},\,2v_*\right],
+\]
+using $v_*$ if the inner set is empty. The integer $u_0$ has no higher selected factors, no free-band factors, more than the cap in each band of $F$, and no square of a selected prime. These are precisely the required structural checks on $u_0$. Conversely any allowed $S$ and marked prime in this interval preserve the decomposition. The possible products $S$ are $X^{o(1)}$ since $\log S\ll(1+t)L_N^\vartheta$.
+
+Fix the row, $t,F,u_0$, an interval cell and a unit class $S q\equiv z\bmod l$. Call this information $\mathfrak c$. This stronger residue constraint guarantees the desired residue of $r$ even if $u_0$ is not a unit. For each allowed $S$ let $n_{\mathfrak c}(S)$ count actual hits. Only finitely many $u_0$ up to $2X$ are needed. Given the row, $t$ and
+$h=d_i u_0 S$, the factorization recovers $F,S,u_0$: among the lower bands take the ones above their cap as frozen. In particular at fixed $h$ the sum over subsets and frozen groups does not multiply the cost of invoking \eqref{C}. For $h\le2X$ there are at most $O_\delta(1)$ possible ordered rows since both row primes exceed $M$.
+
+\paragraph{Common continuous capacities.}
+Put $y=S q$, $P_i(y)=N-d_i u_0 y$ and let $J_{\mathfrak c}$ be the interval in $y$ picking out the cell $u_0y$ in the row window. Define $\delta_{\mathfrak c}$ as the probability for a uniform unit $z_0$ modulo $\operatorname{lcm}(l,P)$ to satisfy
+\[
+ z_0\equiv z\pmod l,\qquad N-d_i u_0 z_0\not\equiv0\pmod p
+ \quad\text{for every }p\le w .
+\]
+It is independent of $S$, which is a unit at these moduli. The large combined modulus defines only a density. Set
+\begin{equation}\label{model}
+ \widetilde n_{\mathfrak c}(S)
+ =c_w\delta_{\mathfrak c}
+ \int_{J_{\mathfrak c}}\frac1{\log P_i(y)}
+ \frac{\ind_{\log(y/S)\in I_*}}{S\log(y/S)}\,dy .
+\end{equation}
+The integrand is zero outside the indicated constraint. We claim
+\begin{equation}\label{transfer}
+ \sum_{\mathfrak c,S}|n_{\mathfrak c}(S)-\widetilde n_{\mathfrak c}(S)|
+ \ll K L^{-8}.
+\end{equation}
+The same comparison holds if the allowed marked interval for each summand is further restricted to one or two subintervals. This includes cutoffs that depend on $u_0$ and $S$.
+
+First use $\Lambda(N-hq)/\log(N-hq)$ in place of the prime indicator. Higher powers cost $O_\delta(\sqrt X L^2)$ in total, because a reflected value fixes $d_i r$, with bounded row multiplicity and unique mark. Replace $\Lambda$ by the rough model using \eqref{C}. For fixed $h,i,t$, cell index and $z$, the prime is restricted to an interval and a class $q\equiv z S^{-1}\bmod l$. The supremum and total variation of the log reciprocal are $O(1/L)$ on the window. Partial summation and \eqref{C} cost $\ll X L^{-D-1}$ times $O_\delta((1+b)L^{2A})$, covering all choices within a given table. The bound for the same good $N$ thus holds for any of the selected tables, without a union bound over all tables.
+
+Next fix the outer parameters and $S$. For the rough indicator a small prime dividing both $N$ and $d_i u_0$ makes the count and density zero. A prime dividing just one gives no exclusion among units. All others forbid one unit class. Use adjacent inclusion-exclusion cutoffs at $H=\lceil C_1\log L\rceil$ and one higher. The probability error, even after imposing $z_0\equiv z\bmod l$, is bounded by $(\sum_{p\le w}1/(p-1))^H/H!$, since dropping that constraint bounds the intersection terms. This is smaller than any required negative log power for sufficiently large $C_1$.
+
+A squarefree product $e$ in these truncations gives either no solution or one unit class of $q$ modulo $\operatorname{lcm}(e,l)$. Each modulus arises at most as many times as $l$ has divisors. All moduli are at most $lw^{H+1}=\exp(O((\log L)^2))$. On a dyadic interval $(Q,2Q]$ intersecting the marked range one has $\log Q\gg L^\kappa$, so these moduli are below $Q^{1/3}$ for large $X$. Maximum Bombieri--Vinogradov permits replacement by unit densities times $dq/\log q$, with arbitrarily large power saving in $L$ after summing the class errors, including the divisor multiplicity. Apply partial summation for $1/\log(N-hq)$ and squeeze between the two corresponding truncated model integrals. The nonempty dyadic intervals satisfy $Q\ll X/(d_i u_0 S)$. Summing these errors costs
+$\ll_{C_2} XL^{-C_2}/(d_i u_0 S)$
+for each fixed set of outer parameters, with $C_2$ as large as needed. The replacement $y=S q$ now gives \eqref{model}, including the Jacobian $1/S$.
+
+Finally $\sum_i1/d_i\ll1$, $\sum_{u_0\le2X}1/u_0\ll L$, and $\sum_S1/S\le\prod_{p\in\mathcal B}(1+1/p)\ll L^{O(1)}$. The remaining choices of $t,F$, cells and classes cost only a fixed power of $L$, since $2^b\le L_N$. Thus \eqref{transfer} follows. In particular no averaging assertion for primes modulo the entire product $P$ is required.
+
+
+\section{Summing the matching losses}
+Fix $t,F$ temporarily. The total mass of their actual hits, divided by $K$, and the corresponding mass of \eqref{model} are both
+\begin{equation}\label{mass}
+ \ll 2^{-(b-t)}\prod_{i\in F}2^{-6s_i}+O(L^{-8}) .
+\end{equation}
+Indeed all $b-t-1$ higher selected bands are empty, and the conditions of excess for $F$ are independent of them in Lemma~\ref{independent}. Apply \eqref{transfer} for the model. The implied constant absorbs one factor of two. The case $t=0$ has no free groups.
+
+Apply \eqref{tilt} to \eqref{model} with the lower bands in their order, treating frozen groups as having no choices. Varying the free bands through $j$ changes $\log S$ by at most
+$\sum_{i\le j}2H_i v_i\ll j v_j$
+since $s_i\le j$ there. Thus take $\rho_j=C_3 j a^{-(t+1-j)}$ for a sufficiently large constant $C_3$. For the boundary term of \eqref{tilt} the estimate \eqref{mass} holds with its main bound multiplied by $O(\rho_j)$. To see this, restrict the integral to the two endpoint neighborhoods, then use the interval form of \eqref{transfer} in reverse. In the actual table there must either be a prime of the highest occupied band within $\rho_j v_*$ in logarithm of a fixed band endpoint, or two distinct divisors in that band whose logarithms differ by at most $\rho_j v_*$. The latter alternative covers the lower endpoint determined by $u_0$, which cannot be treated as fixed across cells. In the independent law the second event costs at most
+\[
+ \sum_{p\in\pr_{t+1}}\frac1{p-1}
+ \sum_{\substack{p'\in\pr_{t+1},\,p'\ne p\\|\log(p'/p)|\le \rho_jv_*}}
+ \frac1{p'-1}\ll \rho_j+O_C(L^{-C}).
+\]
+This follows from the prime number theorem at the endpoints with arbitrarily high log precision. The first event has the same bound by a single sum. Both are independent of the higher empty bands and lower excess conditions in the model. Lemma~\ref{independent} now gives the asserted cost, also when $\rho_j\ge1$ by the trivial bound.
+
+In each free group the untruncated factor from Lemma~\ref{flow} equals
+$\prod_{p\in\pr_i}(1-1/p)/(1+1/p)=1/4+O_C(L^{-C})$.
+This is a calculation with weights $1/p$ after the integral substitution. The divisor probabilities $1/(p-1)$ served a different purpose. Truncation changes the factor by $O(2^{-6s_i})$, since the denominator is at least one. Each positive value of $s_i$ occurs at most twice. Therefore $R_j\ll4^{-j+|F|}$ uniformly, and
+\[
+ \sum_F4^{|F|}\prod_{i\in F}2^{-6s_i}
+ =\prod_{i=1}^t(1+4\cdot 2^{-6s_i})\ll1.
+\]
+It is important that the caps are small near \emph{both} ends. This makes the factor $j$ in $\rho_j$ independent of $t$ for fixed $j$.
+
+The model matching transfers by the Lipschitz bound in Lemma~\ref{flow} and \eqref{transfer}. Integral optimum edge counts at the subset vertices can be realized by disjoint actual hits because any two states $S,Sp$ in the same cell permit every cross pair. Indeed the corresponding hits have the form $u_0 S q,u_0 S p q'$ with $q,q'$ in the highest band. They cannot have $q=q'$ since their ratio would exceed the window ratio. Neither marked prime divides $u_0 S$, by the definition of the mark and the square exclusions. Also $p\nmid u_0 S$. Thus these are valid edges of \eqref{edge}.
+
+Summing \eqref{tilt} and using \eqref{mass} and the boundary estimate gives
+\[
+ \frac{D_b}{K}\ll 2^{-b}+O(L^{-4})+
+ \sum_{t=0}^{b-1}2^{-(b-t)}
+ \left[4^{-t}+\sum_{j=1}^t4^{-(j-1)}j a^{-(t+1-j)}\right].
+\]
+Here $2^b\cdot4^b\ll L^3$ even with the crude treatment of the absolute errors, and powers of $b$ cost at most powers of $\log L$. The first term in brackets sums to $O(2^{-b})$ after multiplication. Extract $2^{-b}$ from the double sum and put $u=j-1,\ v=t+1-j$. The remaining sum is
+\[
+ \sum_{\substack{u\ge0,\ v\ge1\\u+v<b}} (u+1)2^{-u}(2/a)^v .
+\]
+It is $O(b)$ for $a=2$ and $O_a(1)$ for $a>2$. This proves \eqref{rate}, including $b=0$ by inspection. For the whole interval ignore the last incomplete band for the upper bound, and use the empty probability over the whole interval for the lower bound. The proof of Lemma~\ref{independent} includes this last partial band unchanged. Since $b=\lfloor(\vartheta-\kappa)\log L_N/\log2\rfloor$, Theorem~\ref{match} follows.
+
+\section{Consequences and obstructions}
+Let $\mathcal F$ record row, cell, residue class and all valuations outside $\mathcal B$. Summing over its fibres gives
+\[
+ \sum_f\abs{\sum_{\mathcal F=f}\lambda(r)}\le D_b .
+\]
+Each edge cancels exactly within its fibre. The same holds for $(-1)^{\omega(r)}$, with $\omega$ counting distinct primes, and for M\"obius since the square factors agree. For Liouville the left side is also bounded below by the empty-band count. A hit with no selected factor cannot share its outside valuations with another hit, by the window ratio. This lower bound concerns an absolute sum over fibres, not the global signed sum. For the full band range, the choices of $\kappa$ near zero and $\vartheta$ near one give an unmatched fraction $O_\eps((\log N)^{-1+\eps})$ for any fixed $\eps>0$, with the same target-average qualification.
+
+\paragraph{Restriction to selected residue classes.}
+A finite obstruction applies if the movable primes must lie in a nonempty set $S$ of units modulo some $Q$. Put $G=\langle S\rangle$, $H=\langle uv^{-1}:u,v\in S\rangle$ and $d=\operatorname{ord}_{G/H}(s_0H)$ for $s_0\in S$. All elements of $S$ have the same image. A product of $k$ movable primes has image $(s_0H)^k$. If the movable product must be preserved modulo $Q$, any count difference is divisible by $d$. This condition on the product also follows from preserving the total residue and the outside part when the latter is a unit. With an outside nonunit, cancellation of that part is unjustified.
+
+At the level of residue words the divisibility condition is sufficient. If $d\mid j$ write $s_0^{-j}$ as a product of ratios $u_i/v_i$ in $S$, reversing ratios for negative powers. Compare the word of $j$ copies of $s_0$ followed by the $u_i$ with the word of the $v_i$ for $j\ge0$. Their products agree exactly. Thus even $d$ forbids a parity change and $d>1$ forbids \eqref{edge}. This finite sufficiency for words does not establish any positive density of prime hits with the prescribed words.
+
+\paragraph{Computational illustration.}
+For $N=262144$ allow the finite mask of primes from 5 through 47, one cell and modulus one. Among 3646 hits a maximum matching has 58 pairs, certified by a vertex cover of size 58. One pair is $87653=2369\cdot37$ and $130295=2369\cdot5\cdot11$, reflecting respectively to the primes 174491 and 131849. The script checks 20 finite graphs. These masks are small examples of the edge definition and are not an asymptotic sampling scheme.
+
+\paragraph{The fixed-target gap.}
+The proof at an individual target uses \eqref{C} only at the indicated precision, on the actual cofactors and intervals of the construction. Thus a uniform bound of this form for that target is a sufficient additional input. The proof of Lemma~\ref{cofactor} sums over $N$ before the Fourier estimate and cannot supply that bound for an arbitrary $N$. A fixed nonzero shift estimate with positive slope does not supply the moving reflection or the required absolute values automatically. Furthermore every prime $r$ in the original window is above the movable bands for large $N$, hence isolated. The unmatched set also contains composite integers. No inference about prime pairs at each target is justified.
+\section*{Provenance and status}
+This is a working paper in the \href{https://github.com/xiaowang52421/parity-tensors}{Parity tensors repository}. OpenAI Codex participated substantially in the research, derivations, literature searches, drafting and verification. The arguments are offered for independent checking. They have not undergone external peer review. No individual authorship, institutional endorsement or claim of priority is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{F} K. Ford, \emph{Poisson approximation of prime divisors of shifted primes}, \href{https://arxiv.org/abs/2408.03803}{arXiv:2408.03803} (2024).
+\bibitem{G} O. Gorodetsky, \emph{A Kubilius model for sieve-theoretic sequences}, \href{https://doi.org/10.1007/s10476-026-00178-w}{doi:10.1007/s10476-026-00178-w} (2026).
+\bibitem{H} L. H. Harper, \emph{The morphology of partially ordered sets}, J. Combinatorial Theory Ser. A 17 (1974), 44--58.
+\bibitem{Hu} S. D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1} (2026). Context only.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, 2004.
+\bibitem{P} \href{https://github.com/xiaowang52421/parity-tensors/blob/fdb6f29c8aad8b9bec5aa128edff145ed9a10155/papers/profile.pdf}{\emph{Large prime divisors of reflected primes}}, companion working paper, version 1, 14 December 2026. Only the elementary circle-method comparison of Lemma 2.1 is used.
+\end{thebibliography}
+\end{document}

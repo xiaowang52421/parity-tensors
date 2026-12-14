@@ -10,6 +10,8 @@ How much information about signs survives a change of basis? The motivating tabl
 
 3. **Three-site tensor comparisons from local rules** · [PDF](papers/comparison.pdf) · [LaTeX](papers/comparison.tex). This paper states its hypotheses explicitly. Sections 2–4 derive pointwise comparisons for collinear sites and for a specified family on triangles from local rules and the scalar product formula. A color defect at 2 can distinguish mixed rows, but the product inequality holds for every sign assignment in the family. Section 5 separately assumes the distributional comparison in [OpenAI, Theorem A.1](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf). This is conditional work. It does not verify existence of the functionals.
 
+4. **Matching reflected primes by changing a minimal number of prime factors** · [PDF](papers/matching.pdf) · [LaTeX](papers/matching.tex). A paper proof for almost all even targets. After dividing by the gcd, an edge changes one prime to two distinct primes while preserving every valuation outside selected bands. It also preserves an interval cell and a residue class. The paper uses only Lemma 2.1 of the second working paper, independently of the marked Poisson law. Its proof for every prescribed target would require an additional estimate. Every prime complement in the single-row problem is isolated for large targets.
+
 Build each paper from its directory with Tectonic 0.17 or XeLaTeX with the standard AMS and fontspec packages. Run XeLaTeX twice for references. All citations are included in the source.
 
 ## Results and status
@@ -65,6 +67,15 @@ python -B experiments/pressure.py
 ~~~
 
 The [matrix-space script](experiments/collinear.py) checks 1,245 nonzero subspaces over the field with five elements in shapes 2 by 2, 1 by 3 and 3 by 1. It also tests a skew-symmetric example and 164 multivariate coefficient extractions. The [label script](experiments/pressure.py) checks triangular projections on five block configurations, 17,576 pairs of equal-weight binary words and rational enclosures for the two-color inequality. These are checks of individual algebraic steps. No functional is numerically sampled.
+
+### Checking sparse matches
+
+~~~sh
+python -B experiments/matching.py
+python -B experiments/edits.py
+~~~
+
+The [weighted flow calculation](experiments/matching.py) uses rational arithmetic and cut certificates. It checks all 256 binary capacities on the three-dimensional cube, 245 product measures, 500 adjacent flows and 496 varying weights. The [prime graphs](experiments/edits.py) have 20 choices of target, finite prime mask, modulus and partition. The program verifies disjoint matched edges and an equally large vertex cover. The mask is for finite checking only. In particular unmatched entries can be composite.
 
 ### Formal scope
 
