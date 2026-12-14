@@ -1,0 +1,498 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fancyhdr}
+\usepackage[no-math]{fontspec}
+\usepackage[hidelinks,pdfauthor={},pdfcreator={Tectonic}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sr}{sr}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\tr}{tr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\small Parity tensors\quad Working paper \quad 14 December 2026}
+\fancyfoot[R]{\small\thepage}
+\fancyhead[R]{\small v1}
+\setlength{\emergencystretch}{2.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\author{}
+\date{14 December 2026 \enspace · \enspace Working paper, version 1}
+\makeatletter
+\renewcommand{\maketitle}{%
+ \thispagestyle{plain}\begin{center}
+ {\LARGE\bfseries \@title\par}\vspace{7pt}
+ {\small\@date\par}
+ \end{center}\vspace{5pt}}
+\makeatother
+\DeclareMathSizes{12}{10.95}{8}{6}
+\DeclareMathSizes{14.4}{10.95}{8}{6}
+\DeclareMathSizes{17.28}{10.95}{8}{6}
+\DeclareMathSizes{9}{10}{7}{5}
+\fancyhead[L]{\small Large prime divisors of reflected primes}
+\newcommand{\av}{\mathbb E_X}
+\newcommand{\Exp}{\mathbb E}
+\newcommand{\Prob}{\mathbb P}
+\newcommand{\pr}{\mathcal P}
+\newcommand{\fr}{\mathfrak S}
+\newcommand{\mc}{\mathcal R}
+\newcommand{\wt}{\mathcal W}
+\newcommand{\ov}{\overline}
+\newcommand{\ga}{\gamma_{\rm E}}
+\newcommand{\nc}{\mathcal N}
+\newcommand{\T}{\mathbb T}
+\newcommand{\eps}{\varepsilon}
+\DeclareMathOperator{\Pois}{Pois}
+\DeclareMathOperator{\Bin}{Bin}
+\title{Large prime divisors of reflected primes\\[3pt]
+{\large A marked Poisson law and the cost of matching opposite signs}}
+\begin{document}
+\maketitle
+\begin{abstract}
+For even $N$, attach to each integer $N/3<r\le N/2$ with $N-r$ prime the sign $(-1)^{\Omega(r)}$. Permit opposite signs to pair only if all valuations at primes above $\sqrt N$ agree. On average in absolute error over the targets, the minimum number left unmatched is
+$N/(6\log^2 N)$ times $\log\log N$ plus an explicit arithmetic correction and a constant, in the normalization specified below. Above the singleton contribution the constant is $1+\log 2$. For a prime row with at least two hits, the limiting size has mass $1/[k(k-1)]$ and its conditional colors are binomial. We derive the law from a growing-coefficient linear forms theorem and two tail estimates, one retaining an absolute value for each prime. No individual-target prime-pair estimate is obtained.
+\end{abstract}
+
+\section{The matching problem}
+Write $\pr$ for the primes, $\Omega$ for the number of prime factors with multiplicity, and $\lambda(r)=(-1)^{\Omega(r)}$. Put
+\[
+ \mc_N=\{r\in\N:N/3<r\le N/2,\ N-r\in\pr\},\quad K_N=\#\mc_N,\quad
+ F_T(r)=\prod_{p>T}p^{v_p(r)}.
+\]
+For $\sqrt N\le T\le N$ each label is $1$ or a single prime. In row $f$ let $k_f$ be the number of hits, $j_f$ the number with positive sign and $s_f=2j_f-k_f$. Count all rows in
+\[
+ U_N(T)=\sum_f |s_f|,\qquad I_N(T)=\#\{q\in\pr:q>T,\ k_q=1\}.
+\]
+A maximum matching within rows has $(K_N-U_N(T))/2$ pairs, by matching the smaller color to the larger one. Thus $U_N(T)$ is the minimum possible number left unmatched. Row $1$ contributes to $U_N(T)$, even if it is a singleton, and never to $I_N(T)$. Omitting $T$ denotes $T=\sqrt N$. The prime rows retained at any larger cutoff do not change their entries.
+
+Use natural logarithms. Let $\nc_X$ be the even integers in $(X,2X]$, $\av$ uniform expectation on this set, $\Prob_X$ its probability, and $o_1(1)$ a quantity with $\av$ of its absolute value tending to zero. Put
+\[
+ \ell_N=\log N,\quad H_N=\log\ell_N,\quad W_N=\frac{N}{6\ell_N^2},\quad
+ c(N)=\sum_{p\mid N}\frac{\log p}{p-1}
+       -\sum_{p\nmid N}\frac{\log p}{(p-1)^2}.
+\]
+All indices $p,q$ in prime sums below are prime. The same holds for the product defining $F_T$.
+
+\begin{theorem}\label{main}
+The following formulas hold with an error in mean absolute value in each line:
+\begin{align}
+ I_N/W_N &= H_N+c(N)+\log(27/4)-1+o_1(1), \label{sing}\\
+ (U_N-I_N)/W_N &=1+\log 2+o_1(1),\label{gap}\\
+ U_N/W_N &= H_N+c(N)+\log(27/2)+o_1(1).\label{unmatched}
+\end{align}
+Also $\av c(N)=\log 2+o(1)$. For $D_N=U_N$ or $I_N$, writing $D_N(T)$ for the corresponding cutoff statistic, one has
+\begin{equation}\label{uniform}
+ \av\sup_{\sqrt N\le T\le N}
+ \left|D_N(T)/W_N-\log\min(\ell_N,N/T)\right|\ll 1 .
+\end{equation}
+\end{theorem}
+
+\begin{theorem}\label{law}
+Write $\mathrm C(k,j)=k!/(j!(k-j)!)$. For $k\ge2,\ 0\le j\le k$ define
+\[
+ \mu_N(k,j)=W_N^{-1}\#\{q>\sqrt N:k_q=k,\ j_q=j\},\qquad
+ b(k,j)=\frac{2^{-k}\mathrm{C}(k,j)}{k(k-1)} .
+\]
+For every fixed $0\le\eta<1$,
+\[
+ \sum_{k\ge2}\sum_{j=0}^k(1+k^\eta+|2j-k|)\,|\mu_N(k,j)-b(k,j)|=o_1(1).
+\]
+\end{theorem}
+Thus the sampling unit in the limiting law is a repeated prime row. Its limiting tail for $k\ge r$ is $1/(r-1)$ for $r\ge2$, of infinite mean. The assertion fails for $\eta=1$ even for a single finite table compared with the limiting measure. By the prime number theorem $K_N=(1+O(1/\ell_N))\ell_N W_N$. Nearly all entries can be matched in probability over $N$. Yet the error at the smaller scale $W_N$ depends on the prime divisors of the target.
+
+\paragraph{Comparison and inputs.}
+In Leung's work \cite{L1,L2} a uniform prime-tuples hypothesis supplies distributional results for progressions as the residue varies, including Poisson limits. Here both the target and the prime modulus vary, one target is shared by two copies in the second moment, and each multiplier carries a Liouville sign. For the critical interval we use Bienvenu's higher-dimensional Siegel--Walfisz theorem \cite[Theorem 1.3]{B}. The estimates at either end, including \eqref{uniform}, use only classical tools \cite{IK,MV,D}. The prime indicator is kept in the long-multiplier estimate to avoid a logarithmic reweighting error of the same size as the constant. For related but different questions about shifted primes see \cite{Li,H}. No fixed-shift cancellation theorem is used here. We do not assert priority for these methods or distributions.
+
+\section{Short multipliers}
+Write $L=\log X$, $W=N/(6L^2)$, $e(x)=e^{2\pi i x}$, $\widehat f(\alpha)=\sum_n f(n)e(n\alpha)$ and $\T=\R/\Z$. Let $\Lambda$ be the von Mangoldt function. Throughout, an interval may be half open and may end between integers.
+
+\begin{lemma}\label{rough}
+For any fixed $G>0$ one can choose $B$ so that with $w=L^B$, $P=\prod_{p\le w}p$, $c_w=P/\varphi(P)$ and $u=(\Lambda-c_w\ind_{(\cdot,P)=1})\ind_{[1,2X]}$ one has
+$\norm{\widehat u}_\infty\ll_G XL^{-G}$.
+\end{lemma}
+\begin{proof}
+Take $T_0=L^J$ with $J>4G+40$ and $B>J+2$. On the arcs $\alpha=a/d+\theta$, $(a,d)=1$, $d\le T_0$, $|\theta|\le 2T_0/X$, Siegel--Walfisz and partial summation give the main term for $\Lambda$
+\[
+ \frac{\mu(d)}{\varphi(d)}\int_0^{2X}e(\theta t)\,dt
+\]
+with error $O_G(XL^{-G-2})$. The initial segment up to $\sqrt X$ and powers of primes dividing $d$ are negligible. Off the arcs Dirichlet approximation with upper bound $\lfloor X/T_0\rfloor$ gives $T_0<d\le X/T_0$ and $|\theta|\le d^{-2}$. We use the classical Vaughan estimate
+\begin{equation}\label{vaughan}
+ \left|\sum_{n\le Y}\Lambda(n)e(n\alpha)\right|
+ \ll (Yd^{-1/2}+Y^{4/5}+(Yd)^{1/2})(\log(2Y))^5
+\end{equation}
+for reduced approximations with that accuracy. This suffices.
+
+For the coprimality model truncate inclusion-exclusion at $h=\lceil C\log L\rceil$ primes. The adjacent Bonferroni bound gives total absolute error at most
+$2Xc_w(\sum_{p\le w}1/p)^{h+1}/(h+1)!\ll_G XL^{-G-3}$
+for $C$ sufficiently large. All moduli $b$ left are at most $Z=w^h=X^{o(1)}$. There is at most one reduced rational $a/d$ of denominator at most $Z$ within $X^{-1/2}$ of $\alpha$ on the circle. In its absence every geometric sum over multiples of $b$ is $O(\sqrt X)$. If present, the same bound holds when $d\nmid b$: otherwise $b\alpha$ close to an integer would give another such rational. For $d\mid b$ the sum equals $b^{-1}\int_0^{2X}e(\theta t)\,dt+O(1+X|\theta|)$, $\theta=\alpha-a/d$. The total discretization cost is $O(c_w Z\sqrt X)$. Restoring the coefficient by the same factorial tail gives
+\[
+ c_w\sum_{b\mid P,\ d\mid b}\frac{\mu(b)}b
+ =\ind_{d\mid P}\frac{\mu(d)}{\varphi(d)} .
+\]
+On the arcs this matches the preceding main term, including the nonsquarefree case. Elsewhere use $\varphi(d)\gg\sqrt d$ if $d>T_0$, or the integral bound $O(X/T_0)$ when $d\le T_0$.
+\end{proof}
+
+
+For even $N$ set
+\[
+ \fr(N)=\frac{N}{\varphi(N)}\prod_{p\nmid N}\left(1-\frac1{(p-1)^2}\right),\quad
+ a_N(m)=\ind_{(m,N)=1}\prod_{p\mid m,\ p>2}\frac{p-1}{p-2}.
+\]
+Put $g(x)=6(1/2-\max(1/3,x))_+$. For $m\ge1$ let $R_m(N,T)$ count primes $q>T$ with $mq\in\mc_N$.
+\begin{lemma}\label{short}
+For any fixed $A>0$,
+\[
+ \av \sum_{m\le L^A}\sup_T
+ \abs{R_m(N,T)/W-\fr(N)\frac{a_N(m)}m g(mT/N)}=o(1).
+\]
+\end{lemma}
+\begin{proof}
+Take the $q$ interval $(N/(3m),N/(2m)]\cap(T,\infty)$. Replace the two primality conditions first by the corresponding $\Lambda$ weights. Higher powers cost $O(\sqrt X L^3)$ per $N,m$ in weighted sums, since both arguments are injective in $q$. On actual hits the weights multiply to $L^2(1+O_A(\log L/L))$. Summed over $N$, the unweighted count for a fixed $m$ is $O_A(X^2/(m L^2))$, by choosing the two primes separately. Thus the reweighting error after normalization and summation is $O_A((1+\log L)^2/L)$.
+
+Replace each $\Lambda$ by the model of Lemma~\ref{rough}, with $B>A+2$ and $G>A+12$. To justify the variable interval, embed $1\le q\le 2X$ in a cyclic group of order $D=\lceil 4X\rceil$. The normalized Fourier coefficients of any interval there have a pointwise majorant $O((1+\min(h,D-h))^{-1})$, $0\le h<D$, of sum $O(L)$. For each modulation $e(hq/D)$ use Parseval in the additive variable $N$. The two factors are evaluated at $m\alpha+h/D$ and $\alpha$. The replaced difference contributes at most $XL^{-G}$ in supremum norm and the other factor $O(\sqrt X L)$ in $L^2$, using preservation of Haar measure under multiplication by $m$. All weights are cut to $[1,2X]$. The triangle inequality with the majorant gives an $\ell^2_N$ norm $O(X^{3/2}L^{2-G})$ for the supremum of the weighted error. Cauchy--Schwarz and the stated choice of $G$ suffice for all $m$.
+
+If $(m,N)>1$ the model vanishes, as does the prime count for large $X$. Otherwise, for each $p\le w$ the forbidden residues of $q$ number one when $p\mid Nm$ and two otherwise. Indeed the exclusions are $q=0$ and $mq=N$ modulo $p$. The two coprimality conditions on an interval of length $Ng(mT/N)/(6m)$ therefore contribute the length times
+\[
+ c_w^2\prod_{p\le w}\left(1-\frac{1+\ind_{p\nmid Nm}}p\right)
+ = \fr(N)a_N(m)(1+O(L/w)).
+\]
+Here the omitted primes dividing $N$ give $O(L/w)$ in relative error and the remaining tail is $O(1/w)$. To count in the interval, use adjacent Bonferroni cutoffs at $\lceil C_A\log L\rceil$ and one higher. The probability tail, bounded as before with $\sum 2/p$, can be made $O_A(L^{-A-10})$ including $c_w^2$. Every modulus is $X^{o(1)}$ and each has at most $2^{O_A(\log L)}$ excluded-pattern classes by the Chinese remainder theorem. The total rounding error is $X^{o(1)}$. Finally $\fr(N)\ll\log L$ and the product in $a_N(m)$ has harmonic sum $O(1+\log(L^A))$ by expanding its positive factors. Divide by $L^2$ to conclude.
+\end{proof}
+
+Write $a_N=1*b_N$ for Dirichlet convolution. The multiplicative $b_N$ vanishes off squarefree numbers and equals $-1$ at $p\mid N$ and $1/(p-2)$ at $p\nmid N$. Direct Euler products give
+\begin{equation}\label{euler}
+ \fr(N)\sum_{d\ge1}\frac{b_N(d)}d=1,\qquad
+ B_N=\fr(N)\sum_{d\ge1}\frac{|b_N(d)|}{d^{1/2}},\qquad \av B_N\ll1 .
+\end{equation}
+For the last bound, primes not dividing $N$ give a convergent majorant. The rest, including $N/\varphi(N)$, cost at most $\prod_{p\mid N}(1+C/\sqrt p)$. Expand and use $\Prob_X(d\mid N)\ll1/d$ for squarefree $d\le 2X$ to obtain a bound by a constant times $\prod_p(1+C/p^{3/2})$.
+
+Let $A_N(T)$ count hits with $m\le L$ and $q>T$ and let $C_N(T)$ be their signed sum. At $T=\sqrt N$ one has
+\begin{align}
+ A_N/W &= \log L+\ga+c(N)+o_1(1),&
+ C_N/W &=o_1(1).\label{short2}
+\end{align}
+Indeed $g$ is then one for these $m$. In the unsigned sum insert
+$\sum_{j\le L/d}1/j=\log(L/d)+\ga+O(d/L)$ for $d\le L$.
+The error and extension of the main expression to all $d$ are $O(B_N/\sqrt L)$ since $\log y+1\ll\sqrt y$ for $y\ge1$. Taking the logarithmic derivative of $\sum b_N(d)d^{-s}$ at $s=1$ yields $-\fr(N)\sum b_N(d)(\log d)/d=c(N)$. The signed sum uses $\lambda(mq)=-\lambda(m)$ and $\sum_{j\le y}\lambda(j)/j=o(1)$ by the prime number theorem for M\"obius and the identity $\lambda(j)=\sum_{v^2\mid j}\mu(j/v^2)$. For $d\le\sqrt L$ use convergence uniformly and for the rest the absolute tail in \eqref{euler}. Each fixed odd prime's two terms in $c(N)$ cancel in expectation in the limit. The tail is $O(\sum_{p>z}\log p/p^2)$ in mean absolute value, by the same divisibility bound. The prime 2 contributes $\log2$.
+
+For $Y\ge1$, the harmonic sum of $\fr(N)a_N(m)$ up to $Y$ equals $\log Y+O(B_N)$ and its Liouville-weighted analogue is $O(B_N)$ by the same convolution. The cutoff $g$ differs from a step at $m=N/T$ only for $N/(3T)<m\le N/T$. Bounding the unsigned mass in this range and using Lemma~\ref{short} gives
+\begin{equation}\label{shortall}
+ \av\sup_T(\abs{A_N(T)/W-\log\min(L,N/T)}+|C_N(T)|/W)\ll1 .
+\end{equation}
+
+\section{Two tails and the absolute value in each row}
+For $1\le M_0\le L$ let $J_N(M_0)$ count ordered collisions $mq,m'q\in\mc_N$, $q>\sqrt N$, $m\le M_0$ and $m'\ne m$. Then
+\begin{equation}\label{collide}
+ \sum_{N\in\nc_X}J_N(M_0)\ll M_0 X^2/L^3.
+\end{equation}
+Indeed $m'<3m/2$, $q\asymp X/m$. With $g_0=|m-m'|q$ the classical upper-bound sieve for two primes at distance $g_0$ gives $\ll (X/L^2)g_0/\varphi(g_0)$ choices for $N$, uniformly for $0<g_0\ll X$. For odd distance there are none in the window. For even distance the sieve factor $\prod_{p\mid g_0,\ p>2}(p-1)/(p-2)$ is $O(g_0/\varphi(g_0))$ since the quotient is bounded by a converging product. There are $O(X/(mL))$ prime choices of $q$, and $\sum_{h\le 2m} h/\varphi(h)\ll m$ by expanding into squarefree divisors. This proves \eqref{collide}.
+
+\begin{lemma}\label{tail}
+For fixed $B\ge1$ put
+\[
+ D_N(B)=\sum_{q>\sqrt N}
+ \left|\sum_{\substack{m>BL\\N/3<mq\le N/2}}
+          \lambda(m)\ind_{\pr}(N-mq)\right|.
+\]
+Then $\limsup_{X\to\infty}\av (D_N(B)/W)\ll B^{-1/4}$, where the normalization by $W$ is inside the expectation.
+\end{lemma}
+
+\begin{proof}
+Split $m$ into intervals $(M,2M]$, $M=2^iBL\le\sqrt X$, $i\ge0$. Set $Q=X/M$ so that $Q/6<q\le Q$. Divide each interval into
+\[
+ V=\max(1,\lfloor\min((M/L)^{1/4},(\log M)^2)\rfloor)
+\]
+equal real subintervals. For any $N,q$ keep whole subintervals inside the window. For either partial endpoint one has $|N-3mq|\ll X/V$ or $|N-2mq|\ll X/V$. For fixed $m,q$ Brun--Titchmarsh bounds the number of such $N$ giving a prime by $O(X/(VL))$, since $V\ll L^2$. Thus the total endpoint cost in this block is $O(X^2/(VL^2))$.
+
+Set $P_X=\ind_{\pr\cap[X/3,2X]}$. It agrees with the required prime indicator on retained terms. For each whole subinterval $I$ set $S_I(\alpha)=\sum_{m\in I}\lambda(m)e(m\alpha)$, $H_I=\#(I\cap\Z)\ll M/V$. By the triangle inequality followed by Cauchy--Schwarz, the sum over admissible $N,q$ of absolute values for this subinterval is at most a constant times
+\begin{equation}\label{parseval}
+ \left(\frac{XQ}{L}\right)^{1/2}
+ \left(\int_{\T}|\widehat P_X(\alpha)|^2
+     \sum_{Q/6<q\le Q}|S_I(q\alpha)|^2\,d\alpha\right)^{1/2}.
+\end{equation}
+Only the square sum was extended to all integer $N$ before Parseval. There is no estimate here for a prescribed $N$.
+
+Let $\mathfrak M$ be the union of arcs of radius $2L^{150}/X$ about reduced fractions with denominator at most $L^{150}$. Then
+\[
+ \int_{\mathfrak M}|\widehat P_X|^2\ll\frac{X\log L}{L^2},\qquad
+ \int_{\T}|\widehat P_X|^2\ll X/L .
+\]
+For the first bound use the Siegel--Walfisz approximation
+\[
+ \widehat P_X(h/d+\theta)=\frac{\mu(d)}{\varphi(d)}
+ \int_{X/3}^{2X}\frac{e(\theta t)}{\log t}\,dt+O(XL^{-600})
+\]
+obtained by partial summation with sufficient precision. Apply Plancherel on the line and $\sum_{d\le L^{150}}\mu^2(d)/\varphi(d)\ll\log L$. The second bound is Parseval. Davenport's bound \cite{D} implies $\sup_\alpha |S_I(\alpha)|\ll_A M(\log M)^{-A}$ for every fixed $A$. To pass from M\"obius to Liouville use the square-divisor identity split at $v=M^{1/4}$, and subtract two initial sums. Thus the contribution of the major arcs to \eqref{parseval}, added over the $V$ subintervals, is
+\[
+ \ll_A \frac{X^2}{L^2}\frac{V\sqrt{\log L}}{(\log M)^A}.
+\]
+With $A=8$ the sum over dyadic $M$ is $o(X^2/L^2)$.
+
+Off these arcs, first suppose $M\le L^{14}$. For every integer $1\le j\le M$ one has
+\[
+ \abs{\sum_{Q/6<q\le Q}e(jq\alpha)}\ll Q L^{-19}.
+\]
+Indeed approximate $j\alpha$ with denominator at most $\lfloor Q/L^{50}\rfloor$ by Dirichlet's theorem. A reduced denominator at most $L^{50}$ would put $\alpha$ within $2L^{64}/X$ of a rational with denominator at most $L^{64}$. Otherwise \eqref{vaughan} gives the bound on removing prime powers and using partial summation. Expanding the square, including the diagonal with $q$ still prime, gives
+\[
+ \sum_{Q/6<q\le Q}|S_I(q\alpha)|^2
+ \ll H_I Q/L+H_I^2 Q L^{-19}\ll (M/V)Q/L.
+\]
+Inserting this and the full-circle estimate into \eqref{parseval} and summing the subintervals costs $O((X^2/L^2)\sqrt{VL/M})$.
+
+If $M>L^{14}$, we can extend the nonnegative sum of squares to all integers $1\le a\le Q$. Approximate $\alpha$ with reduced denominator $L^{150}<d\le X/L^{150}$ and error at most $d^{-2}$. Geometric summation gives
+\[
+ \sum_{a\le Q}|S_I(a\alpha)|^2
+ \ll M\{Q+(1+M/d)(Q+d\log(2d))\}\ll MX L^{-14}.
+\]
+Indeed, in each block of $\lfloor d/2\rfloor$ consecutive positive differences $j$ the $j\alpha$ are $1/(2d)$-separated modulo one. Sum $\min(Q,\norm{j\alpha}_{\R/\Z}^{-1})$ by this spacing, with $\norm{\cdot}_{\R/\Z}$ distance to the nearest integer. For the last inequality use $MQ=X$ and $M\le\sqrt X$. This costs $O(VX^2 L^{-8})$ after \eqref{parseval} and the $V$ subintervals, negligible even after summing.
+
+Finally $\sum_M 1/V\ll B^{-1/4}+1/\log L$ and $\sum_M\sqrt{VL/M}\ll B^{-3/8}$ by geometric summation and the cap $(\log M)^2$. These bounds give the result.
+\end{proof}
+
+Two supplementary estimates will be useful. First,
+\begin{equation}\label{total}
+ V_N=\sum_{r\in\mc_N}\lambda(r),\qquad \av(|V_N|/W)=o(1).
+\end{equation}
+Use the interval Fourier majorant in the proof of Lemma~\ref{short} on $r\le X$, multiply the modulated Liouville transform of supremum $O_A(XL^{-A})$ by $\widehat P_X$ of $L^2$ norm $O(\sqrt{X/L})$, and apply Cauchy--Schwarz in $N$. Second, on a dyadic multiplier interval $(M,2M]$, $L\le M\le\sqrt X$, let $k_{q,M}$ count hits in this interval. Then for $0\le\eta<1$,
+\begin{equation}\label{smallweight}
+ \av\left(W^{-1}\sum_{\substack{q>\sqrt N\\ k_{q,M}>0}} k_{q,M}^\eta\right)
+ \ll (L/M)^{1-\eta}.
+\end{equation}
+There are $O(X^2/(ML))$ possible pairs $(N,q)$ and $O(X^2/L^2)$ hits, by choosing $m,q$ and $N-mq$ in that order. Apply H\"older, or count pairs if $\eta=0$.
+
+\begin{proof}[Proof of \eqref{uniform}]
+Deleting the long multipliers from the prime rows changes their sum of absolute values by at most $D_N(1)$. Short rows with multiple hits cost at most $J_N(L)$. The absolute sum in row 1 is at most $|V_N|+|C_N(T)|+D_N(1)$. In particular
+\[
+ A_N(T)-J_N(L)\le I_N(T)\le U_N(T)
+ \le A_N(T)+2D_N(1)+|V_N|+|C_N(T)|.
+\]
+Use \eqref{shortall}, \eqref{collide}, Lemma~\ref{tail} and \eqref{total}. Replacing $L$ by $\ell_N=L+O(1)$ changes the normalized result in mean by $O((1+\log L)/L)$.
+\end{proof}
+
+
+\section{A critical interval with four marks}
+For a compact interval $I\subset(0,\infty)$, set $u=qL/N$ and count the hits $mq\in\mc_N$ by two marks, the sign and whether $m\le L$ or $m>L$. Denote the four counts by $\mathcal Z_{N,q}$ in the order short positive, short negative, long positive, long negative. Set
+\[
+ t(u)=1/(6u),\qquad h(u)=(\min(1,1/(2u))-1/(3u))_+ .
+\]
+For a fixed $u$, let $\mathcal Z(u)$ have independent Poisson coordinates of means $h/2,h/2,(t-h)/2,(t-h)/2$. Here independence is a property of the limiting law at a given $u$.
+
+\begin{theorem}\label{critical}
+Let $\Phi$ be continuous in $u$ on $I$ with finitely many breakpoints allowed, and of at most fixed polynomial growth in the counts, uniformly on $I$. Then
+\[
+ \frac{L^2}{N}\sum_{q:\,qL/N\in I}\Phi(qL/N,\mathcal Z_{N,q})
+ \longrightarrow \int_I \Exp\Phi(u,\mathcal Z(u))\,du
+ \quad\mathrm{in}\ L^2(\nc_X).
+\]
+Include prime rows with zero hits in this assertion. Endpoints of $I$ can be included or excluded.
+\end{theorem}
+
+\begin{proof}
+We first use disjoint boxes for the marks, specified by a sign and a fixed positive interval $J$ for $m/L$ in a compact subset of $(0,\infty)$. Count $N-mq$ prime without yet imposing the two sloping edges $N/3<mq\le N/2$. Require $u(m/L)$ to stay in a compact subset of $(0,1)$ throughout the boxes used. Consider products of falling factorials of the box counts, with $(a)_i=a(a-1)\cdots(a-i+1)$, $(a)_0=1$. To compute their first and second moments use $s=1,2$ copies of the prime variable, with a common $N=2n$. In copy $j$ let $q_jL/N\in I_j$ and assign $k_j$ ordered multipliers $m_{j,h}$ to the prescribed boxes. In a copy all multipliers must be distinct, across copies they can coincide. Put $k=\sum_j k_j$. This order is fixed before $X$ increases. Only odd $m$ occur, since otherwise $N-mq$ is a large even number. The sign is $-\lambda(m)$.
+
+\paragraph{Growing linear coefficients.}
+For each tuple of multipliers the forms to be prime are exactly
+\begin{equation}\label{forms}
+ q_j,\qquad 2n-m_{j,h}q_j\quad (1\le j\le s,\ 1\le h\le k_j).
+\end{equation}
+There is just one $q_j$ form per copy. The region $\mathcal B$ in the $s+1$ variables is given by $X/2<n\le X$ and $q_j\in (2n/L)I_j$. We may further restrict $2n/X$ to any fixed positive-length subinterval of $[1,2]$. This is a convex region of volume $\asymp X^{s+1}/L^s$ in a box of scale $O(X)$. Boundaries can be discarded at cost $O(X^s L^{O_k(1)})$. Each form has zero constant, coefficients $O(L)$, and values $\gg X/L$. Their gradients are pairwise independent over $\mathbb Q$, including between copies with equal multipliers. Even the values $q_1=q_2$ may be counted: the forms are still distinct. The diagonal alone would cost $O(X^2 L^{O_k(1)})$ for $s=2$.
+
+For a prime $p$ define the local factor by taking the product over \eqref{forms},
+\[
+ \sigma_p(\vec m)=\Exp_{\vec x\in\mathbb F_p^{s+1}}
+ \prod_\psi
+ \frac{\ind_{\psi(\vec x)\ne0}}{1-1/p}.
+\]
+If some factor vanishes then $p\le s+k$ by the union bound, since the forms are primitive. Actual prime counts also vanish for large $X$. Otherwise this is an admissible system of finite complexity, with the polylogarithmic size, positivity and volume bounds required by \cite[Theorem 1.3]{B}. Its conclusion for von Mangoldt weights, followed by removal of powers and logarithms, gives the prime count
+\begin{equation}\label{system}
+ \frac{\operatorname{vol}(\mathcal B)}{L^{s+k}}
+ \prod_p\sigma_p(\vec m)\,(1+o(1))
+ +O_k(X^{s+1/2}L^{O_k(1)}).
+\end{equation}
+The relative error is uniform for the fixed boxes and orders. Higher powers in any form fix one variable once the other $s$ variables and the power value are fixed. All prime logarithms are $L+O(\log L)$. The single-form case is just the prime number theorem, or partial summation over $n$. A theorem for bounded coefficients alone would not justify \eqref{system}.
+
+\paragraph{Averaging the singular series with signs.}
+At 2 the only requirement is that each $q_j$ be odd, so $\sigma_2=2^k$. For any fixed odd modulus, odd $m$ of each prescribed sign are equidistributed over all its classes within each box, with total $(|J|/4+o(1))L$. This follows by finite Fourier inversion and Davenport's bound on the multiplier interval. In particular this calculation does not assume any sign cancellation on the reflected primes themselves. Distinctness within copies removes only $O_k(L^{k-1})$ tuples for $k\ge1$.
+
+For an odd $p$, condition on $n$ and unit $q_j$. Independent uniform multipliers make each remaining form nonzero with probability $1-1/p$, independently. Averaging also over the $q_j$ gives $\Exp_{\vec m}\sigma_p=1$. The Chinese remainder theorem handles any fixed finite set of such primes at once, with the same $n$ in both copies.
+
+For the tail put
+\[
+ D=\prod_{j,h}m_{j,h}\prod_j\prod_{h<i}|m_{j,h}-m_{j,i}|>0 .
+\]
+If $p\nmid 2D$, each pair of gradients is independent modulo $p$, and two terms of inclusion-exclusion give $\sigma_p=1+O_k(p^{-2})$. In general $\sigma_p=1+O_k(1/p)$ for $p>2(s+k)$. The full product and every truncation are bounded by $C_k\prod_{p\mid D}(1+C_k/p)$. Under uniform sampling in the fixed marked boxes with the required exclusions this bound has bounded moments of every fixed order. Indeed each individual factor $v$ of $D$ displayed above has $1\le v\ll L$ and each value has probability $O(1/L)$, also for a difference. Expand over squarefree divisors to obtain
+\[
+ \frac1L\sum_{1\le v\ll L}\prod_{p\mid v}(1+C/p)\ll_C\prod_p(1+C/p^2).
+\]
+Increase $C$ to handle powers and apply H\"older over the finitely many factors. The error from truncating at $z>2(s+k)$ is at most the product majorant with a larger constant times
+\[
+ O_k\left(\sum_{p>z}p^{-2}+\sum_{p>z,\,p\mid D}p^{-1}\right),
+\]
+by telescoping. The second sum tends to zero in mean square uniformly in large $X$. For each $v$, bound the joint divisibility probability by $O(1/\operatorname{lcm}(p,p'))$ from the point probability bound, then sum with weights $1/(pp')$. Thus Cauchy--Schwarz controls the product error. With boxes indexed by slots $a$ this proves
+\begin{equation}\label{averageproduct}
+ L^{-k}\sum_{\vec m\ \mathrm{in\ marked\ boxes}}\prod_p\sigma_p(\vec m)
+ \ \longrightarrow\ 2^{-k}\prod_a |J_a|,
+\end{equation}
+with one interval factor per ordered slot.
+
+\paragraph{From moments to the assertion.}
+In each copy weight by $L^2/N$ and sum the factorial test over its primes. For the expected product of $s$ copies, insert \eqref{system} and \eqref{averageproduct}. At a fixed $n$ the volume section contributes $\prod_j (|I_j|N/L)$. The other factors are $L^{-s-k}$, $L^k$ and $(L^2/N)^s$. Averaging in $n$ cancels the remaining length. More precisely, partition $2n/X$ into fixed subintervals and squeeze the nonnegative sums by endpoint weights before refining the partition. The limit is
+\[
+ \prod_{j=1}^s\left(|I_j|\prod_{a\ {\rm in\ copy}\ j} (|J_a|/2)\right).
+\]
+Taking two identical tests gives convergence of each factorial integral in mean square. Partition $I$ into small intervals and bracket $1/(3u)<m/L\le1/(2u)$ by its inner and outer endpoint boxes, intersected with $(0,1]$ and $(1,\infty)$ as appropriate. Positivity of the factorial tests and the vanishing difference of the limiting Riemann sums yield the claimed mixed moments. The outer boxes satisfy the compactness condition for sufficiently fine partitions.
+
+For completeness, from any subsequence extract one with almost sure simultaneous convergence of these moments on a countable interval grid, by summable mean-square errors on a common product probability space. The total mass converges uniformly by the prime number theorem. Higher moments give tightness and uniform integrability of each lower polynomial. The limiting moments on each grid interval determine the law there, since the indicated Poisson mixtures have exponential moments. This proves weak convergence along that subsequence, with no atom at any specified $u$. Hence the asserted test integrals converge in probability along the original sequence by truncation. Their fourth moments are bounded by the mass bound and higher count moments, giving convergence in mean square.
+\end{proof}
+
+Freezing $N$ destroys the gradient condition on \eqref{forms}: in a single prime variable the affine forms then have proportional linear parts. This pinpoints why an individual-target assertion does not follow.
+
+
+\section{Integration over prime rows}
+
+\begin{proof}[Proof of Theorem~\ref{law}]
+First restrict $u=qL/N$ to $[a,b]$ with $0<a<1/3$ and $b>1$. Theorem~\ref{critical} gives convergence for each cell $(k,j)$, and higher moments control the weighted tail in $k$ on this compact interval. The normalization here is $6$ times that of Theorem~\ref{critical} up to $1+O(1/L)$.
+
+For $u>b$ all multipliers are at most $L/(2b)$. On repeated rows the weight is $O(k(k-1))$, paid for by \eqref{collide}, giving normalized mean $O(1/b)$. For $u<a$ every multiplier exceeds $L/(3a)$. The imbalance weight is bounded in normalized upper limit by $O(a^{1/4})$ by Lemma~\ref{tail}. For the other weights sum \eqref{smallweight} starting at $M=L/(3a)$, using subadditivity within each row. This gives $O_\eta(a^{1-\eta})$.
+
+At a given $u$, the total has law $\Pois(t)$ and the positive count conditional on $k$ has law $\Bin(k,1/2)$. Changing variables $t=1/(6u)$ gives limiting cell mass
+\[
+ 2^{-k}\mathrm{C}(k,j)\int_0^\infty\frac{e^{-t}t^k}{k!}\frac{dt}{t^2}
+ =\frac{2^{-k}\mathrm{C}(k,j)}{k(k-1)} .
+\]
+The limiting weighted mass is finite since the expected absolute imbalance at size $k$ is at most $\sqrt k$. Letting $a$ decrease to zero and $b$ increase to infinity proves the weighted convergence by the triangle inequality.
+\end{proof}
+
+\begin{proof}[Proof of \eqref{sing}--\eqref{unmatched}]
+For each prime row subtract its short count from its singleton indicator. On $a\le u\le b$ the limiting expectation of the difference is $J(t)-h(u)$, $J(t)=te^{-t}$, by Theorem~\ref{critical}. On $u>b$ the difference is supported on repeated rows and bounded by the collision count. On $u<a$ a singleton has absolute imbalance one and there are no short hits, so Lemma~\ref{tail} suffices. We obtain
+\[
+ (I_N-A_N)/W
+ =\int_0^\infty (J(t)-H(t))\frac{dt}{t^2}+o_1(1),\qquad
+ H(t)=(\min(1,3t)-2t)_+ .
+\]
+The integral converges since $H(t)=t$ near zero and vanishes above $1/2$. For $0<\eps<1/3$,
+\begin{align*}
+ \int_\eps^\infty H(t)\frac{dt}{t^2}
+ &=\log(1/\eps)+1+2\log2-3\log3,\\
+ \int_\eps^\infty J(t)\frac{dt}{t^2}
+ &=\log(1/\eps)-\ga+o(1)
+ \qquad(\eps\downarrow0).
+\end{align*}
+The first is elementary integration, splitting at $1/3$ and $1/2$. The second follows by integration by parts and $\Gamma'(1)=-\ga$. Combine with \eqref{short2} to get \eqref{sing}, as $\ell_N/L=1+O(1/L)$ and $\av|c(N)|\ll1$.
+
+For the signed sum over prime rows, subtract the signed short count. On $[a,b]$ the mean of the remaining signed test tends to zero in the sense of Theorem~\ref{critical} because the long marks have equal means. It vanishes for $u>b$ and the small-$u$ contribution is controlled by Lemma~\ref{tail}. Thus $\sum_{q>\sqrt N}s_q/W=o_1(1)$ by \eqref{short2}. Subtract from \eqref{total} to see that $|s_1|/W=o_1(1)$. This step accounts for the unobserved-prime row, which is not a prime row.
+
+By Theorem~\ref{law}, the normalized contribution from repeated rows tends in mean absolute error to $\sum_{k\ge2}a_k/(k(k-1))$, where $a_k=\Exp|2B_k-k|$ for $B_k\sim\Bin(k,1/2)$. A symmetric random walk gives $a_{k+1}-a_k=\Prob(2B_k=k)$ by conditioning on its current position. Partial summation, using $a_k\le\sqrt k$ and $a_2=1$, gives
+\[
+ \sum_{k\ge2}\frac{a_k}{k(k-1)}
+ =1+\sum_{h\ge1}\frac{4^{-h}\mathrm{C}(2h,h)}{2h}
+ =1+\int_0^1\frac{(1-z)^{-1/2}-1}{2z}\,dz=1+\log2.
+\]
+This proves \eqref{gap}. Addition gives \eqref{unmatched}.
+\end{proof}
+
+\begin{remark}
+The term with $m=1$ counts the prime complements, each in a singleton row. Indeed $q>N/3$ has no second multiple in the window. Lemma~\ref{short} and \eqref{euler} give bounded mean after division by $W_N$. In contrast $I_N/W_N$ grows like $H_N$ in probability. Thus the fraction of singletons coming from prime complements tends to zero in probability, taking it to be zero on an empty table. No lower bound for that one multiplier at every target follows.
+\end{remark}
+
+\section{How a concave weight changes what one sees}
+We give a deterministic statistic of the rows and determine its asymptotics. Its interpretation by a tensor functional requires additional hypotheses, discussed separately in the accompanying notes. No tensor theorem enters the estimates here. Put
+\[
+ a=2/3,\quad b=2^{1/3},\quad w_\beta(k)=\lceil k^\beta\rceil,
+\]
+\[
+ R_\beta=\frac{\sum_f w_\beta(k_f)(j_f^a+(k_f-j_f)^a)}
+                  {\sum_f w_\beta(k_f)k_f^a},\qquad
+ \Delta_\beta=\tfrac32\log R_\beta ,
+\]
+where $\beta\ge0$ is fixed and every nonempty row at $T=\sqrt N$ is included. For large $N$ there is at least one hit. Concavity gives $1\le R_\beta\le b$. Set $H_*=(\log2)/2$.
+
+\begin{corollary}\label{power}
+For $0\le\beta<1/3$,
+\[
+ H_N\Delta_\beta=\tfrac32 C_\beta+o_1(1),\qquad
+ C_\beta=\sum_{k\ge2}\frac{w_\beta(k)\Exp[B_k^a+(k-B_k)^a-k^a]}{k(k-1)},
+ \qquad C_0=\log2 .
+\]
+At and above $1/3$ one has
+\begin{align*}
+ \av\abs{\ell_N(H_*-\Delta_{1/3})-\tfrac32(1-1/b)H_N}&\ll1,\\
+ \av(\ell_N(H_*-\Delta_\beta))&\ll_\beta 1\qquad(\beta>1/3).
+\end{align*}
+\end{corollary}
+\begin{proof}
+For $\beta<1/3$ use Theorem~\ref{law} with $\eta=a+\beta$. The denominator $Q_\beta$ of $R_\beta$ and the excess of numerator over denominator satisfy
+\begin{align*}
+ Q_\beta/W_N &= H_N+c(N)+\log(27/4)-1+
+        \sum_{k\ge2}\frac{w_\beta(k)k^a}{k(k-1)}+o_1(1),\\
+ Q_\beta(R_\beta-1)/W_N &=C_\beta+o_1(1).
+\end{align*}
+Row $1$ costs $O(K_N^\eta)=o(W_N)$. Since $c(N)$ is bounded below, $Q_\beta/W_N<H_N/2$ has probability $o(1/\log L)$ by the first line. On this exceptional set use $\Delta_\beta\le H_*$. Elsewhere $H_N W_N/Q_\beta$ is bounded and tends to one in probability, and the same holds for $\log R_\beta/(R_\beta-1)$ with the continuous extension. Multiplying the second line by these factors is valid in $L^1$ by convergence to a constant. To compute $C_0$, write $F(t)=\Exp[\Pois(t)^a]$ for the fractional moment of a Poisson variable. Independent splitting gives
+\[
+ C_0=\int_0^\infty(2F(t/2)-F(t))\frac{dt}{t^2}
+ =\lim_{\eps\downarrow0}\int_{\eps/2}^\eps F(t)\frac{dt}{t^2}=\log2.
+\]
+Indeed $F(t)\le t^a$ and $F(t)=t+O(t^2)$ near zero.
+
+For the other regimes let $f(x)=2^{-a}((1+x)^a+(1-x)^a)$ on $[-1,1]$. Concavity gives $0\le b-f(x)\le(b-1)|x|$, with equality in the upper bound for a singleton. At $\beta=1/3$ the denominator is $K_N+E$, $0\le E\le\sum_{f\ \mathrm{not\ a\ prime\ singleton}} k_f^a$, so $\av(E/W_N)\ll1$ by Theorem~\ref{law} and the bound for row 1. The numerator of $b-R_{1/3}$ before division by $K_N+E$ is $(b-1)I_N+O(U_N-I_N)$. Replacing the denominator by $K_N$ incurs $O(E/K_N)$. Thus for $x=b-R_{1/3}$, $x_0=(b-1)H_N/\ell_N$, we have $\av(\ell_N|x-x_0|)\ll1$ by Theorem~\ref{main}. Since $x^2\ll |x-x_0|+x_0^2$, Taylor expansion of the logarithm gives the claimed coefficient.
+
+For $\beta>1/3$ we need a lower bound on row 1. We give details to avoid assuming uniformity of a shifted smoothness condition. Outside $O(X/L)$ targets, $k_1\ge K_N/10$. First remove $q>X/L^{500}$, hence $m\le L^{500}$. Lemma~\ref{short} and the harmonic sum bound give a main term $O(X(1+\log L)^2/L^2)=o(K_N)$ uniformly, using the positive product majorant for $a_N$ and $\fr(N)\ll\log L$. The error is larger than $K_N/40$ at most $O(X/L)$ times. For the remaining primes enlarge to $\sqrt X<q\le X/L^{500}$ and bracket $(N/3,N/2]$ from outside by an interval $J\subset(0,X]$ on the grid of step $X/1000$. Its length is at most $1.02N/6$. Put
+\[
+ b_J(r)=\ind_J(r)\sum_{\sqrt X<q\le X/L^{500}}(\ind_{q\mid r}-1/q).
+\]
+Then $\norm{b_J}_2\ll\sqrt X$ by uniqueness and Mertens' theorem. For $\Lambda_X=\Lambda\ind_{[1,2X]}$, additive convolution satisfies
+\[
+ \sum_N|(\Lambda_X*b_J)(N)|^2\ll X^3 L^{-10}.
+\]
+Indeed outside arcs of denominator at most $L^{40}$ and radius $2L^{40}/X$, use \eqref{vaughan} as in Lemma~\ref{rough}, obtaining $O(X L^{-14})$ for $\widehat{\Lambda_X}$. On an arc about $h/d$, each centered $q$ term has Fourier transform $O(d(1+L^{40}))$. At $d=1$ the centered progression has bounded partial sums. For $d>1$, $q>d$ and geometric summation gives $O(d)$ before partial summation. Sum over at most $X/L^{500}$ primes and use $\norm{\widehat{\Lambda_X}}_2^2\ll XL$. This proves the square bound.
+
+For the fixed finite grid one may therefore bound every convolution by $X/L$ outside $O(XL^{-8})$ targets. By the prime number theorem on the enlarged intervals and $\sum_{\sqrt X<q\le X/L^{500}}1/q\le\log2+o(1)$, this middle range costs at most $(1.02\log2+o(1))K_N$. Adding the removed range proves the lower bound. Hence $Q_\beta\gg_\beta K_N^{a+\beta}$ there. The same inequality for $b-f$ bounds $H_*-\Delta_\beta$ by
+$O_\beta(I_N/K_N^{a+\beta}+(U_N-I_N)/K_N)$.
+Apply Theorem~\ref{main} and the trivial bound on the exceptional set.
+\end{proof}
+
+
+\section{Finite checks and limits of interpretation}
+The repository includes a segmented sieve and signed frequency table for 15 even targets. For example:
+\[
+ \begin{array}{r|rrrrr}
+ N& K_N&I_N& U_N&\#\{q:k_q\ge2\}& |s_1|\\ \hline
+ 262144&3646&1472&1888&324&90\\
+ 262146&3647&1655&2223&325&144\\
+ 2147483648&17087606&4005209&5615518&953912&82474
+ \end{array}
+\]
+In this table $q>\sqrt N$. At the largest sample $(U_N-I_N)/W_N$ is about $2.077$, compared with $1+\log 2\simeq1.693$. No rate of convergence or special-sequence limit is inferred. The script checks the integer columns, the local odd-prime calculation and the random-walk identity separately. The diagnostics involving $c(N)$ truncate the convergent negative prime sum at $2^{20}$ before correcting all divisors of these targets. Floating-point diagnostics do not enter the proofs.
+
+The matching is unrestricted within a row. Additional editing costs, requirements on labels below the cutoff or a prescribed pairing algorithm change the problem. The most important distinction is between an average of absolute errors and a bound at each target. The former allows a sparse exceptional set, including potentially any particular sparse sequence under investigation.
+\section*{Provenance and status}
+This is a working paper in the \href{https://github.com/xiaowang52421/parity-tensors}{Parity tensors repository}. OpenAI Codex participated substantially in the research, derivations, literature searches, drafting and verification. The arguments are offered for independent checking. They have not undergone external peer review. No individual authorship, institutional endorsement or claim of priority is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{B} P.-Y. Bienvenu, \emph{A higher-dimensional Siegel--Walfisz theorem}, Acta Arith. 179 (2017), no. 1, \href{https://doi.org/10.4064/aa8600-10-2016}{doi:10.4064/aa8600-10-2016}. Theorem numbering follows \href{https://arxiv.org/abs/1607.06625}{arXiv:1607.06625}.
+\bibitem{D} H. Davenport, \emph{On some infinite series involving arithmetical functions (II)}, Quart. J. Math. 8 (1937), 313--320, \href{https://doi.org/10.1093/qmath/os-8.1.313}{doi:10.1093/qmath/os-8.1.313}.
+\bibitem{H} S. D. Hughes, \emph{Two-point Chowla and multiplicative functions at shifted primes}, 2026 preprint, \href{https://arxiv.org/abs/2612.15815v1}{arXiv:2612.15815v1}. Context only.
+\bibitem{IK} H. Iwaniec and E. Kowalski, \emph{Analytic Number Theory}, AMS Colloquium Publications 53, 2004.
+\bibitem{L1} S.-K. Leung, \emph{Moments of primes in progressions to a large modulus}, Forum Math. 38 (2026), 555--574, \href{https://doi.org/10.1515/forum-2024-0292}{doi:10.1515/forum-2024-0292}.
+\bibitem{L2} S.-K. Leung, \emph{Pseudorandomness of primes at large scales}, Quart. J. Math. 76 (2025), 251--263, \href{https://doi.org/10.1093/qmath/haae069}{doi:10.1093/qmath/haae069}.
+\bibitem{Li} J. D. Lichtman, \emph{Primes in arithmetic progressions to large moduli, and shifted primes without large prime factors}, \href{https://arxiv.org/abs/2211.09641}{arXiv:2211.09641} (2022).
+\bibitem{MV} H. L. Montgomery and R. C. Vaughan, \emph{Multiplicative Number Theory I. Classical Theory}, Cambridge University Press, 2007.
+\end{thebibliography}
+\end{document}

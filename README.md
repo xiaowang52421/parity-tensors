@@ -6,6 +6,8 @@ How much information about signs survives a change of basis? The motivating tabl
 
 1. **Simultaneous slice-rank losses at several primes** · [PDF](papers/slice.pdf) · [LaTeX](papers/slice.tex). A characteristic-zero semistability argument gives an integral bound with varying congruence depths and tensor powers. It applies to a tensor of reflected prime counts for each sufficiently large even target. All complements in this tensor are composite. Sections 1–3 rely on classical invariant theory, and Section 4 uses classical prime distribution theorems. This is a paper proof with no unproved arithmetic hypothesis. It is not externally refereed.
 
+2. **Large prime divisors of reflected primes** · [PDF](papers/profile.pdf) · [LaTeX](papers/profile.tex). A marked Poisson law and the cost of matching opposite signs. This working paper gives complete paper arguments using cited theorems. The first-order estimate in §3 uses classical prime distribution estimates. The critical law in §4 uses [Bienvenu, Theorem 1.3](https://arxiv.org/pdf/1607.06625) with growing coefficients. Sections 5–6 use that law. The errors are averaged over even targets. No prime-tuples conjecture, tensor comparison or individual-target asymptotic is assumed. This work has not been externally refereed.
+
 Build each paper from its directory with Tectonic 0.17 or XeLaTeX with the standard AMS and fontspec packages. Run XeLaTeX twice for references. All citations are included in the source.
 
 ## Results and status
@@ -41,6 +43,17 @@ python -B experiments/determinants.py
 ~~~
 
 It checks the valuation bound for the 4,896 small cubes on which the degree-four contraction is nonzero, evaluates a common-copy witness using the 576 Latin squares of order four, and checks 425,738 local character entries over 14 moduli. The last test concerns the finite residue model including principal characters, without estimating a prime distribution error.
+
+### The prime-row experiments
+
+The [integer table](experiments/profile-counts.csv) lists 15 targets. Run the [driver](experiments/profile.py) with Python and a C++17 compiler named g++ on PATH. The driver compiles the [segmented sieve](experiments/profile.cpp) in a temporary directory. The reference compiler was GCC 14.2.0.
+
+~~~sh
+python -B experiments/profile.py --small
+python -B experiments/profile.py
+~~~
+
+The first command independently checks the two smallest tables with direct Python factorization. The second also recomputes the full integer table through $N=2^{31}$. In both runs the script verifies 104 odd-prime local factor identities and the random-walk recurrence through 512 steps in rational arithmetic. The table columns after N count all hits, the signed total, prime complements, the size and signed sum of row 1, prime singletons, unmatched entries, repeated prime rows and prime rows of size greater than eight. The program also reports histograms for sizes two through eight. The prime sum for the diagnostic approximation to $c(N)$ is cut off at $2^{20}$ before adjusting for prime factors of N. Decimal outputs are approximations. The fifteen targets were chosen explicitly, with powers of two and nearby targets overrepresented. They illustrate finite counting and give no statistical validation of an average theorem.
 
 ### Formal scope
 
