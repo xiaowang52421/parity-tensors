@@ -17,7 +17,10 @@ Build each paper from its directory with Tectonic 0.17 or XeLaTeX with the stand
 ## Results and status
 
 * [Reference tensors for counting opposite signs](notes/reference-tensors.md) proves an orbit classification for a specific family, a fixed-support rank test, two-sided matching inequalities and a deterministic obstruction to uniformity on primorials. The proofs are elementary. The general methods are classical and no claim of priority is made.
-* [Lean sources](lean/) include six formal statements from that note and finite steps in the determinant and comparison arguments, as detailed below.
+* [A balanced reference tensor with an explicit capacity](notes/balanced-capacity.md) proves a complex minimum-norm formula, quantitative bounds and equal finite-place capacities. This capacity is defined by special linear transformations.
+* [Large coordinate diagonals with only composite complements](notes/reflected-diagonals.md) uses a binary code and two averaged estimates over moduli. It gives an unconditional limitation on interpreting coordinate diagonals arithmetically.
+* [From finite fibres to arithmetic cancellation](notes/open-problems.md) records exact integer lemmas, counterexamples, a conjectural test on multiples of primorials and a [finite roadmap proposal](https://github.com/CGandGameEngineLearner/goldbach-proofs/pull/11014). The proposed Lean proof remains separate from the results here.
+* [Lean sources](lean/) contain 31 checked statements. Their scope is detailed below.
 * [Finite tests](experiments/reference.py) check projective triples, profile decoding and reflected counts. They do not establish an asymptotic estimate.
 
 The distinction among detecting a sign, measuring an imbalance, and independently proving cancellation is central. No solution of strong Goldbach or general sieve parity claim is offered.
@@ -77,6 +80,17 @@ python -B experiments/edits.py
 
 The [weighted flow calculation](experiments/matching.py) uses rational arithmetic and cut certificates. It checks all 256 binary capacities on the three-dimensional cube, 245 product measures, 500 adjacent flows and 496 varying weights. The [prime graphs](experiments/edits.py) have 20 choices of target, finite prime mask, modulus and partition. The program verifies disjoint matched edges and an equally large vertex cover. The mask is for finite checking only. In particular unmatched entries can be composite.
 
+### Supplementary checks
+
+~~~sh
+python -B experiments/capacity.py
+python -B experiments/lattice.py
+python -B experiments/diagonal.py
+python -B experiments/rough_rows.py
+~~~
+
+The capacity calculation checks 1,176 exact balanced rows, 2,548 rational enclosures and 2,924 directed encodings. The lattice script checks chart coordinates, congruences, endpoint and weight calculations. The diagonal script checks 27 actual reflections and 512 word triples. The rough-row script includes 560,139 finite instances, 1,340 with positive cancellation and four with positive equality in the proposed upper bound. Use assertions throughout.
+
 ### Formal scope
 
 In a prepared Mathlib checkout for Lean 4.36.0, run the following command using the absolute path to this repository. The script does not fetch or modify the dependency environment.
@@ -90,7 +104,10 @@ Alternatively provide an explicit Lean binary as the script's first argument wit
 * [Matching.lean](lean/Matching.lean) proves the per-row identity and its sum over a finite set with integer entries. Realizing pairs by an injection is explained in the note.
 * [RankLock.lean](lean/RankLock.lean) proves label independence over the rationals, the exact rank of the diagonal-slot flattening indexed by present row/color labels, invariance under invertible pre- and postcomposition, and primality of a rough multiplier greater than one and at most the square of the cutoff.
 * [Occupation.lean](lean/Occupation.lean) sums the slot bounds in the proof of Theorem 1.1 of the determinant paper. The invariant-theoretic input and the analytic application are not formalized.
-* * [Obstructions.lean](lean/Obstructions.lean) proves the rigidity of a type projection with strictly ordered scores, three order constraints for a multiplicative label and an obstruction to diagonal rescaling. It does not formalize the adelic comparison.
+* [Obstructions.lean](lean/Obstructions.lean) proves the rigidity of a type projection with strictly ordered scores, three order constraints for a multiplicative label and an obstruction to diagonal rescaling. It does not formalize the adelic comparison.
+* [Balance.lean](lean/Balance.lean) proves five finite identities for balancing and row gaps.
+* [Fibres.lean](lean/Fibres.lean) proves eleven integer statements about determinant coordinates, congruences and shared cofactors.
+* [RowEstimates.lean](lean/RowEstimates.lean) proves three inequalities with explicit hypotheses. The hypotheses involving error size require separate estimates.
 
 The verifier checks the printed dependency list of every named theorem against the standard Lean axioms of propositional extensionality, choice and quotient soundness. The full orbit classification, real inequalities and analytic implications are paper arguments.
 

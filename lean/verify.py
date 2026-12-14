@@ -6,7 +6,8 @@ import sys
 
 base = pathlib.Path(__file__).resolve().parent
 allowed = {'propext', 'Classical.choice', 'Quot.sound'}
-files = {'RankLock': 4, 'Matching': 2, 'Occupation': 1, 'Obstructions': 5}
+files = {'RankLock': 4, 'Matching': 2, 'Occupation': 1, 'Obstructions': 5,
+         'Balance': 5, 'Fibres': 11, 'RowEstimates': 3}
 lean = sys.argv[1] if len(sys.argv)>1 else 'lean'
 
 def execute(*args):
