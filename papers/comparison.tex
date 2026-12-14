@@ -1,0 +1,324 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=29mm,headheight=15pt]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{fancyhdr}
+\usepackage[no-math]{fontspec}
+\usepackage[hidelinks,pdfauthor={},pdfcreator={Tectonic}]{hyperref}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\N}{\mathbb N}
+\newcommand{\F}{\mathbb F}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\ind}{\mathrm{1}}
+\newcommand{\abs}[1]{\left|#1\right|}
+\newcommand{\norm}[1]{\left\|#1\right\|}
+\DeclareMathOperator{\rank}{rank}
+\DeclareMathOperator{\sr}{sr}
+\DeclareMathOperator{\SL}{SL}
+\DeclareMathOperator{\GL}{GL}
+\DeclareMathOperator{\Li}{Li}
+\DeclareMathOperator{\tr}{tr}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot[L]{\small Parity tensors\quad Working paper \quad 14 December 2026}
+\fancyfoot[R]{\small\thepage}
+\fancyhead[R]{\small v1}
+\setlength{\emergencystretch}{2.5em}
+\allowdisplaybreaks[1]
+\raggedbottom
+\author{}
+\date{14 December 2026 \enspace · \enspace Working paper, version 1}
+\makeatletter
+\renewcommand{\maketitle}{%
+ \thispagestyle{plain}\begin{center}
+ {\LARGE\bfseries \@title\par}\vspace{7pt}
+ {\small\@date\par}
+ \end{center}\vspace{5pt}}
+\makeatother
+\DeclareMathSizes{12}{10.95}{8}{6}
+\DeclareMathSizes{14.4}{10.95}{8}{6}
+\DeclareMathSizes{17.28}{10.95}{8}{6}
+\DeclareMathSizes{9}{10}{7}{5}
+\fancyhead[L]{\small Three-site tensor comparisons}
+\DeclareMathOperator{\Ent}{Ent}
+\newcommand{\infs}{\sum_{v\mid\infty}n_v}
+\newcommand{\fins}{\sum_{v\nmid\infty}n_v}
+\title{Three-site tensor comparisons from local rules\\[3pt]
+{\large Determinant bounds, shared labels and signed tables}}
+\begin{document}
+\maketitle
+\begin{abstract}
+We ask when a product inequality for tensor measurements follows already from local rules and the scalar product formula. On three collinear sites we prove it for every nonzero tensor and every individual choice of local functionals. For triangles we quantify the loss of the matrix argument and prove a stronger entropy bound for injective images of direct sums of products of shared labels. A two-color example has a measurable defect at 2, yet the product inequality holds for every assignment of signs. All statements about functionals are conditional on explicitly listed rules. We do not construct the functionals or infer arithmetic cancellation from their existence.
+\end{abstract}
+
+\section{Hypotheses and scope}
+The input is modeled on OpenAI's \emph{Adelic comparison for tensors and Hodge filtrations} \cite[Theorem A.1, pp. 5--7]{A}. We spell it out because the distinction between a local rule and an averaged comparison matters here. We make no assertion about other applications of that preprint.
+
+Let $K$ be totally imaginary, with one embedding chosen at each complex place, and absolute values extending the ordinary ones on the completions of $\mathbb Q$. Write $n_v=[K_v:\mathbb Q_{v_0}]/[K:\mathbb Q]$ for $v$ above $v_0$. For a finite planar set $S$ let $W(S)$ be half the perimeter of its convex hull, the length for a segment and zero for a point. This is the planar normalization of mean width in \cite{A,E}. A tensor has a based space at each site, and trivial one-dimensional legs can be added. In products group legs at each site. A direct sum on $S$ separates the summands at \emph{every} site of $S$, including trivial legs. Use Euclidean norms at infinity and maximum coordinate norms at finite places, denoted $F_v$. Fix $\tau>0$. We assume the following rules.
+\begin{enumerate}
+\item $H$ over $K$ and $P_v$ over $K_v$ are additive on tensor products, finite off zero and $-\infty$ at zero. Nonzero scalars have values $0$ and $\tau\log |c|_v$, respectively.
+\item $H$ cannot increase under a map at a site. For $P_v$ this holds for maps of operator norm at most one. Moving a leg of dimension $q$ by distance $d$ costs at most $d\log q$ for either functional. One may group all legs at a site.
+\item On a direct sum of values $a_i$ the output is $w\log\sum_i\exp(a_i/w)$, interpreted as the maximum for $w=0$. Here $w=W(S)$ for $H$ and at finite places, and $w=W(S)+\tau/2$ at infinity.
+\item For nonzero tensors over $K$, $P_v(T)\le H(T)+\tau\log F_v(T)$.
+\end{enumerate}
+In particular a nonzero archimedean map of norm $R$ costs at most $\tau\log R$ by scaling, and isometries with isometric inverses cost nothing. Over a finite completion a matrix with integral entries is contractive. Matrix values for $H$ at distance $d$ are $d\log\rank$, by restriction in both directions. All logarithms are natural.
+
+The question concerns the inequality
+\begin{equation}\label{prod}
+ \sum_v n_v(P_v(T)-H(T))\ge0 .
+\end{equation}
+We assume neither this inequality nor its version in expectation. Our statements quantify over every family obeying the rules, including arbitrary selections in the supports specified by \cite{A}. These arguments can be checked as implications without deciding the existence question. Section~\ref{append} separately explains an application that does use the expectation inequality.
+
+For geometric context, Alman, Li and Pratt \cite[Corollaries 3.14 and 8.7]{ALP} study boundary points of the tensor spectrum and asymptotic commutative rank. We claim no novelty for uniqueness of the boundary functional. The matrix-space kernel argument below belongs to the classical bounded-rank method \cite{F}. Our purpose in recovering the boundary value is to exhibit one coefficient usable at all places. The shared-label proof also uses familiar tight-support, type and flag arguments \cite{S,CLZ}. We do not infer novelty of the resulting inequalities from those comparisons.
+
+\section{A threshold from matrix restrictions}
+Take three distinct sites $A,B,C$, with distances $d=|AB|$, $x=|AC|$, $y=|BC|$, $s=x+y$, $e=s-d$. Sites also denote their vector spaces. Given $0\ne T\in A\otimes B\otimes C$, contract the last leg by arbitrary linear forms. This gives a space of matrices $\mathcal S\subset\operatorname{Hom}(B^*,A)$. In the analogous space for $T^{\otimes n}$, let $r_k^{(n)}$ be the largest rank of a vertical stack of $k$ independently chosen matrices, and $r_k^{\prime(n)}$ the analogous rank for their transposes. Define
+\begin{align*}
+ D_{AB}&=\sup_{n,k\ge1}\frac1n
+ \max\{d\log r_k^{(n)}-x\log k,\ d\log r_k^{\prime(n)}-y\log k\},\\
+ D&=\max\{D_{AB},D_{BC},D_{CA}\}.
+\end{align*}
+The two other thresholds use the corresponding permutations of the sites. Let $a,b$ be the flattening ranks at $A,B$.
+\begin{theorem}\label{col}
+Under the stated rules,
+\begin{equation}\label{shape}
+ 0\le D\le H(T),\qquad H(T)-D\le H(T)-D_{AB}\le e\log\max(a,b).
+\end{equation}
+For integral coordinates over $K$ one has
+\begin{equation}\label{deep}
+ \fins (D-P_v(T))_+
+ \le \infs P_v(T)-D
+ \le H(T)-D+\tau\infs\log F_v(T).
+\end{equation}
+In particular \eqref{prod} holds pointwise for all nonzero tensors on three collinear sites, with arbitrary coordinates in $K$.
+\end{theorem}
+
+
+\begin{proof}[Geometric estimate]
+Each stack is produced by mapping $C^{\otimes n}$ into $K^k$ and moving the output to $A$ or $B$. The matrix value gives $D\le H(T)$. The lower bound zero uses $k=1$. For the upper bound on $H$ compress first to the minimal endpoint supports of dimensions $a,b$. This preserves $H$ and all stacked ranks by left inverses. We will return to the original coordinates for the local estimates.
+
+For one copy write $r_k,r'_k$ and set $\theta=x/s\in(0,1)$,
+\[
+ J=1+\lceil\log_2\max(a,b,2)\rceil,\qquad
+ M=\max_{k=1,2,4,\ldots,2^J}\max(r_k/k^\theta,r'_k/k^{1-\theta}).
+\]
+For each integer $-J\le j\le J$ put $t=2^j$. We claim that there are subspaces $U_j\subset A,\ V_j\subset B$ with
+\begin{equation}\label{spaces}
+ T\in (U_j\otimes B+A\otimes V_j)\otimes C,\quad
+ \dim U_j\le Mt^{\theta-1},\quad \dim V_j\le Mt^\theta.
+\end{equation}
+Indeed, for a maximum rank matrix $X$ in a linear space of matrices over the infinite field $K$, every $Y$ in that space maps $\ker X$ into $\operatorname{im}X$. Reduce $X$ to a leading identity with zeros elsewhere and take the linear coefficient of each bordered minor of $X+zY$. These minors vanish identically, so the lower right block of $Y$ is zero. Full row or column rank is immediate.
+
+For $j\ge0$ apply this fact to the space of $t$-fold stacks. With $E=\ker X$ set $V_j=E^\perp$ (algebraic annihilator) and $U_j=\sum_{Y\in\mathcal S}YE$. Since a variation can occupy any one stack position, $U_j^{\oplus t}\subseteq\operatorname{im}X$. Thus $\dim V_j=r_t$ and $t\dim U_j\le r_t$. Every matrix in $\mathcal S$ sends $E$ into $U_j$, yielding the stated support. For $j<0$ use $1/t$ transposed matrices and exchange the endpoints. The actual rank bounds give $V_{-J}=0$ and $U_J=0$ since $2^J>\max(a,b)$.
+
+The spaces need not be nested. Put $F_j=\sum_{i=-J}^j V_i$ and split $F_j=F_{j-1}\oplus E_j$ in a basis adapted to this flag. Only $F_J$ is needed. Projection of $T$ to $E_j$ kills $V_{j-1}$, so its endpoint dimensions are at most $\dim U_{j-1}$ and $\dim V_j$. Moving both legs to $C$ and back bounds the geometric value of each nonzero piece above by
+\[
+ x\log\dim U_{j-1}+y\log\dim V_j
+ \le s\log M+s\theta(1-\theta)\log2 .
+\]
+One recovers the tensor by mapping a simultaneous direct sum to the ordinary sum. Hence
+\[
+ H(T)\le s\log M+s\theta(1-\theta)\log2+W(\{A,B,C\})\log(2J).
+\]
+Apply this to $T^{\otimes n}$ with $a^n,b^n$. If the maximizing term is $r_k^{(n)}$, the first term on the right is
+$d\log r_k^{(n)}-x\log k+e\log r_k^{(n)}\le nD_{AB}+en\log b$.
+For the transpose the last bound uses $a$. Divide by $n$ and let $n$ tend to infinity. This proves \eqref{shape}.
+\end{proof}
+
+\begin{proof}[Local estimates and comparison]
+Assume $T$ has integral coordinates. Fix $n,k$ and the first orientation, with $r=r_k^{(n)}$. Use the original coordinate bases. Mapping $C^{\otimes n}$ to $K^k$ by a matrix $Z$ of indeterminates gives a stack with some nonzero $r$-rowed minor $f(Z)$, homogeneous of degree $r$. Choose one nonzero coefficient $c\in K$, integral over $\Z$. Set to zero every variable outside that monomial. The remaining $l$ variables number at most $r$. We keep the \emph{same} coefficient at every place.
+
+For any nonsingular $r$-square matrix $Y$ at distance $d$ the rules give
+\begin{equation}\label{mat}
+ P_v(Y)\ge (d+\delta_v\tau/2)\log r+\frac{\tau}{r}\log|\det Y|_v,
+ \qquad \delta_v=\ind_{v\mid\infty}.
+\end{equation}
+Use singular values at infinity and diagonal reduction by integral invertible row and column operations at finite places. In each case apply the direct sum rule and arithmetic-geometric mean to the diagonal. A common scalar clears local denominators.
+
+At infinity evaluate the remaining variables on the complex unit torus. Fourier extraction of the chosen coefficient gives some value with $|f(Z)|_v\ge |c|_v$. The operator norm of $Z$ is at most $\sqrt l$ by the Frobenius norm. Apply this map, move the $k$-leg and take the coordinate minor by norm-one projections. By \eqref{mat},
+\[
+ nP_v(T)\ge d\log r-x\log k+\frac{\tau}{r}\log|c|_v
+             +\frac{\tau}{2}\log(r/l).
+\]
+At $v\mid p$ take forward differences at zero of orders $\alpha_i$ given by the monomial, of total order $r$. Homogeneity makes the mixed difference $c\prod_i\alpha_i!$ exactly. It is an integral combination of evaluations at nonnegative integers, where the operator norm is at most one. One evaluation therefore satisfies
+\[
+ \log|f(Z)|_v\ge\log|c|_v-r\log p/(p-1)
+\]
+by $v_p(t!)\le t/(p-1)$. This avoids assuming a nonzero polynomial has a nonzero evaluation over a small residue field. It gives the preceding lower bound for $nP_v$ with the final term replaced by $-\tau\log p/(p-1)$.
+
+For any integer $m\ge1$, the $nm$-copy stack with $k^m$ rows of coefficients has rank at least $r^m$ for some specialization, by tensoring a witness. Repeat the entire argument with a general matrix of variables and a nonzero minor of order $r^m$. Its selected coefficient may depend on $m$. On any fixed finite set $V$ containing the infinite places, its weighted log sum is nonnegative by integrality outside $V$ and the scalar product formula. Thus
+\[
+ \sum_{v\in V} n_v
+ \left(P_v(T)-\frac{d\log r-x\log k}{n}\right)
+ \ge -\frac{\tau}{nm}\sum_{\substack{v\in V\\v\mid p<\infty}} n_v\frac{\log p}{p-1}.
+\]
+Let $m\to\infty$ first. Repeat for transposes and all site pairs, then take the supremum of the thresholds. Choose $V$ to include the infinite places and any finite selection of places with $P_v(T)<D$. This proves the first inequality in \eqref{deep} by monotone summation. The local upper rule proves the second.
+
+When $C$ lies between $A,B$, $e=0$ so $D=H(T)$. All finite terms satisfy $P_v(T)\le H(T)$ by integrality and the local upper rule. Thus the series converges and \eqref{prod} follows. Clear denominators for general $T$ and use the scalar product formula again. One should not clear denominators inside the positive parts in \eqref{deep} without also changing the terms.
+\end{proof}
+
+For a triangle with altitude $h$ and foot at distances $t,d-t>0$ from the endpoints, $e\le h^2(1/t+1/(d-t))/2$. Thus the unexplained interval between $D$ and $H(T)$ is quadratically small in $h$ for fixed endpoint supports and interior foot. The argument charges no finite loss that stays above $D$. For example, on a unit equilateral triangle take $\sum_{i=1}^a e_i\otimes e_i\otimes u_i$ with all $u_i\ne0$. One slice has rank $a$ over the infinite field, and any stack at any pair has rank at most $a^n$ by the endpoint bounds. Hence $D=\log a$. Equal labels give $H=\log a$ and independent labels give $H=(3/2)\log a$.
+
+
+\section{Products of shared labels under arbitrary injections}
+
+Let $S$ consist of three distinct sites, $W=W(S)$. A shared label on $e\subset S$, $|e|\ge2$, is $D_e(k)=\sum_{j=1}^k\bigotimes_{x\in e}e_j$. In block $i$ take a product $T_i=\bigotimes_{e\in E_i}D_e(k_{ie})$, indexing repeated edges separately. The empty product is a unit. In a nonempty simultaneous direct sum $T_0=\bigoplus_i T_i$, apply arbitrary $K$-linear injections $G_x$ to the three whole spaces to form $T$. They may mix the blocks. Put
+\begin{align*}
+ m_i&=\prod_{e\in E_i}k_{ie}, & d_{xi}&=\prod_{e\in E_i:x\in e} k_{ie},\\
+ h_i&=\sum_{e\in E_i}W(e)\log k_{ie},&
+ p_i&=\frac{\exp(h_i/W)}{\sum_j\exp(h_j/W)} .
+\end{align*}
+
+\begin{theorem}\label{labels}
+Under the local rules, for every such $T$,
+\[
+ \sum_v n_v(P_v(T)-H(T))\ge
+ \frac{\tau}{2}\left(\Ent(p)+\sum_i p_i\log m_i\right),\qquad
+ \Ent(p)=-\sum_i p_i\log p_i .
+\]
+\end{theorem}
+\begin{proof}
+First take a nondegenerate triangle. By the rules and left inverses,
+\[
+ H(T)=H(T_0)=W\log\sum_i e^{h_i/W},\qquad
+ P_v(T_i)=h_i+\delta_v(\tau/2)\log m_i .
+\]
+For $x\in S$ and the other sites $y,z$, let
+$\theta_x=(|xy|+|xz|-|yz|)/(2W)>0$.
+These weights sum to one and their sum on each edge is $W(e)/W$. Hence $\sum_x\theta_x\log d_{xi}=h_i/W$. The marginal probability of a coordinate $u$ of block $i$ at $x$ under a $p$-distributed block and uniform independent labels is $\mu_{x,u}=p_i/d_{xi}$. Thus on every support triple,
+\[
+ \sum_x-\theta_x\log\mu_{x,u_x}=\log\sum_i e^{h_i/W}.
+\]
+We can perturb these three scores to $a_{x,u}$, maintaining the constant sum, making scores distinct at each site, and ensuring that increasing scores still order $\mu$ nonincreasingly. Give each block three offsets of sum zero. For every label value on every edge, give offsets at its incident sites of sum zero. Add the offsets read at each coordinate. Two coordinates at the same site differ either by block or by some incident label value, so equality of their adjusted scores excludes only a proper affine hyperplane. Avoid these finitely many hyperplanes with sufficiently small offsets. Order the columns at each site by increasing score, independently across sites.
+
+\paragraph{Uniform types within a block.}
+A local type records the multiplicity of each local coordinate in a word of copies. For block $i$ let $g_i$ be the order of the product of the permutation groups of its separate labels, acting synchronously on the incident sites. It preserves $T_i$ and is transitive on the coordinate set at each site. For $b$ a multiple of $g_i$, project $T_i^{\otimes b}$ at each $x$ to words using every coordinate $b/d_{xi}$ times. Call the result $U_{i,b}$. We claim
+\begin{equation}\label{type}
+ P_v(U_{i,b})\ge bP_v(T_i)-O_{i,v,\tau}(\log(2b)).
+\end{equation}
+For $l=b/g_i$ split $T_i^{\otimes l}$ by all local types simultaneously. There are only polynomially many combinations in $l$. For $t$ pieces, recovering the ordinary sum from a direct sum costs at most $(3\tau/2)\log t$ at infinity and zero at finite places, using the three addition maps. The direct sum value is bounded by the largest piece plus $(W+\delta_v\tau/2)\log t$. So one projected type has value at least $lP_v(T_i)-O(\log(2l))$. Multiply all $g_i$ of its group translates, including repetitions. At every site the aggregate multiplicities are uniform. This product is a further coordinate projection of $U_{i,b}$ obtained by specifying the types on successive subwords. Additivity and monotonicity prove \eqref{type}.
+
+\paragraph{Combining blocks.}
+Set $b_i=g_i\lfloor Np_i/g_i\rfloor$, $b=\sum_i b_i$, and let $N\to\infty$. Project at every site to words with each coordinate of block $i$ used $b_i/d_{xi}$ times. Write this projection as $\Pi_b$. In $T_0^{\otimes b}$ different block words are separated at every site. Each allowed word gives a product of the $U_{i,b_i}$ up to permutations and zero padding. The multinomial coefficient $b!/\prod_i b_i!$ counts the words. Thus
+\begin{equation}\label{mixed}
+ \liminf_{N\to\infty}\frac1b P_v(\Pi_b T_0^{\otimes b})
+ \ge (W+\delta_v\tau/2)\Ent(p)+\sum_i p_i P_v(T_i).
+\end{equation}
+
+\paragraph{Eliminating off-diagonal terms.}
+At each place triangularize $G_x$ by an isometry on the output, respecting the fixed column order. Use QR at infinity. At a finite place pivot at maximum absolute value among the remaining rows of the current column and clear the entries below by integral elementary operations with integral inverses. This gives an upper triangular rectangle with nonzero diagonal $r_{x,u,v}$ and zero extra rows. Denote the resulting tensor by $T_v$. Each column can contribute only to an output coordinate of no greater score. Under $\Pi_b$ on the first output coordinates the sum of all scores must equal the original total, since this is a nonempty type of $T_0^{\otimes b}$. Any off-diagonal move decreases the total strictly. Therefore, suppressing zero padding,
+\[
+ \Pi_b T_v^{\otimes b}=
+ \left(\prod_{x,i}\prod_{u\ {\rm in}\ i}r_{x,u,v}^{b_i/d_{xi}}\right)
+               \Pi_b T_0^{\otimes b}.
+\]
+Use \eqref{mixed} and the scalar rule. After taking the limit this gives
+\[
+ P_v(T)\ge (W+\delta_v\tau/2)\Ent(p)
+ +\sum_i p_i P_v(T_i)+\tau\sum_{x,u}\mu_{x,u}\log|r_{x,u,v}|_v.
+\]
+
+\paragraph{Flags and heights.}
+Let $C_{x,j}$ be the exterior product of the first $j$ columns of $G_x$ over $K$. The norm in exterior coordinates is unchanged by the isometries used, by unitarity or integral invertibility. Hence $\prod_{u\le j}|r_{x,u,v}|_v=F_v(C_{x,j})$. The sum $h_{x,j}=\sum_v n_v\log F_v(C_{x,j})$ is nonnegative by the scalar product formula applied to any fixed nonzero minor. Append a zero to each list of probabilities. Partial summation gives
+\[
+ \sum_{v,u}n_v\mu_{x,u}\log|r_{x,u,v}|_v
+ =\sum_j(\mu_{x,j}-\mu_{x,j+1})h_{x,j}\ge0 .
+\]
+Outside finitely many places the maps and fixed left inverses are integral and all prefix wedge norms are one. There $P_v(T)=P_v(T_0)=H(T)$, so the sum is finite. Now use $H(T)=W\Ent(p)+\sum_i p_i h_i$ and $\sum_{v\mid\infty}n_v=1$. This proves the result. For distinct collinear sites take nondegenerate triangles tending to the placement. The exceptional finite set is independent of the placement and the motion bound gives continuity for each functional involved.
+\end{proof}
+
+The injectivity assumption matters. Arbitrary projections that identify distinct label directions, internal contractions and coherent sums outside this orbit family need separate analysis. Theorem~\ref{col} has no such orbit hypothesis.
+
+
+\section{A signed example and a test at 2}
+Place the sites at a unit equilateral triangle, $W=3/2$, $\alpha=1/W=2/3$. For a finite nonempty table of signs $\varepsilon_{ij}$, with row $i$ and hit $j$, use the tensor
+\[
+ T=\sum_{i,j} x_{ij}\otimes y_{ij}\otimes(e_i+\varepsilon_{ij} f_i),
+ \qquad \varepsilon_{ij}\in\{1,-1\}.
+\]
+The vectors indicated on each leg are distinct standard basis vectors. Support, Frobenius norm and finite maximum norms are independent of the signs. Write $n_i\ge m_i$ for the two color counts in decreasing order, $k_i=n_i+m_i$, ignoring empty rows. Define
+\[
+ A=\sum_i(n_i^\alpha+m_i^\alpha),\quad B=\sum_i k_i^\alpha,\quad
+ h=W\log A,\quad h_0=W\log B,\quad \Delta=h-h_0 .
+\]
+The third flattening rank is the number of nonempty rows plus the number of mixed rows in characteristic different from two. Indeed its image is spanned by the labels present, whose within-row determinant is $-2$. Thus the presence of a mixed row is invariant under arbitrary invertible changes on the three legs relative to the all-positive table. Characteristic two loses the distinction.
+
+\begin{proposition}\label{sign}
+Assume the rules of Section 1. One has $H(T)=h$, and $P_v(T)=h$ at odd finite places. At $v\mid2$ write $\rho=2^{-\tau/W}$. Then
+\begin{align}
+ P_v(T)&\ge\max\left\{h_0,\ W\log\sum_i(n_i^\alpha+\rho m_i^\alpha)\right\},\label{lo}\\
+ P_v(T)&\le\min\left\{h,\ W\log\left(B+\rho\sum_i m_i^\alpha\right)\right\}.\label{hi}
+\end{align}
+In particular $0\le\Delta-(h-P_v(T))\le W\rho$. If $\rho<2-2^\alpha$ then $h-P_v(T)>0$ precisely when there is a mixed row. Nevertheless Theorem~\ref{labels} proves \eqref{prod} for \emph{all} sign assignments.
+\end{proposition}
+\begin{proof}
+Independent labels identify the tensor with an injective image of the simultaneous direct sum of two-site wires of the nonzero color sizes, with a separate third coordinate on each block. This proves the geometric formula and the last assertion. The change is integrally invertible on the active directions at odd places, using both columns if necessary to complete a basis. At infinity the columns are orthogonal of length $\sqrt2$, giving, with $w=W+\tau/2$,
+\[
+ P_v(T)=\frac{\tau}{2}\log2+
+ w\log\sum_i\left(n_i^{(1+\tau/2)/w}+m_i^{(1+\tau/2)/w}\right).
+\]
+
+At a place above 2 an integral invertible change at the third site sends the majority direction to $(1,0)$ and the minority to $(1,2)$ in each row, up to a unit. Projection onto the first coordinate gives $h_0$. For \eqref{hi}, the local norm rule gives $P_v(T)\le h$. Alternatively use a direct sum of the full row with label $(1,0)$ and the minority with label $(0,2)$, then add in coincident coordinates by norm-one maps. This gives the second upper bound.
+
+To prove the remaining lower bound take one row with counts $n,m>0$ to the $l$-th power. Keep at the first site the words with exactly $j$ minority positions, and at the third site the words with exactly $j$ occurrences of the second coordinate. These positions must coincide, since only a minority slot can emit the second coordinate. The resulting simultaneous direct sum has $\mathrm C(l,j)=l!/(j!(l-j)!)$ blocks, each a wire of size $n^{l-j}m^j$ with scalar $2^j$. In particular
+\[
+ lP_v(T_i)\ge W\log\mathrm C(l,j)+(l-j)\log n+j\log m-j\tau\log2 .
+\]
+Exponentiate after division by $W$, maximize over $j$, and use that the largest term of a binomial sum is at least the sum divided by $l+1$. Taking $l$-th roots gives the bound in \eqref{lo}, after combining rows. If $m=0$ use $j=0$ alone. The error estimate follows from $\sum m_i^\alpha\le B$. Finally
+$n^\alpha+m^\alpha-(n+m)^\alpha\ge(2-2^\alpha)m^\alpha$
+for $n\ge m$, by differentiation in $n$. This proves the stated strict criterion.
+\end{proof}
+
+For example $\tau=3$ suffices to detect a mixed row. The minimum number unpaired under arbitrary same-row opposite-sign matching is $\sum_i(n_i-m_i)$. The ratio $A/B$ weights rows by $k_i^{2/3}$ and is not in general a measure of the unmatched fraction. Repeating row $i$ on $\lceil k_i^{1/3}\rceil$ independent blocks makes the weights comparable to $k_i$ without reading the signs. See \cite[Proposition 3]{R} for the finite inequalities and \cite[Section 6]{P} for a reflected-prime example. For that example the estimates come from arithmetic averaging performed independently of \eqref{prod}. Recovering a statistic and proving it large are separate tasks.
+
+\section{An application with the expectation hypothesis}\label{append}
+We finish by distinguishing a different use of \cite{A}. Here we \emph{add} the existence of a common $H$ for all $\tau>0$ and distributions satisfying the local rules on their supports and
+\[
+ \sum_v n_v(\mathbb E P_v(C)-H(C))\ge0.
+\]
+Use a unit equilateral triangle. Let $C$ be any nonzero rational integral tensor of dimensions $D,D,D$, with $D\to\infty$. Suppose there are invertible maps over a totally imaginary $K$, including any nonzero scalar normalization, taking $C$ to $Y=\sum_{i=1}^D e_i^{\otimes3}+E$ with $\norm E_2\le D^{-2}$ at one complex place. Use that field's common $H$. For fixed $0\le c<3/2$ and real $P\ge2$, count a rational prime $p$ once if, for some positive $n,j$ and integral tensor $Z$ over $\Z$,
+\[
+ C^{\otimes n}\equiv Z\pmod{p^j},\qquad j\log p\ge n\log P,\qquad
+ H(Z)\le cn\log D .
+\]
+The zero model is allowed. Denote the count by $B_c(P)$.
+\begin{proposition}
+Under the additional expectation hypothesis, uniformly in $P$,
+\[
+ B_c(P)\log P\le
+ \left(\frac{\sqrt3-c}{3/2-c}+O_c(1/\log D)\right)\log\norm C_2 .
+\]
+\end{proposition}
+\begin{proof}
+Moving the three legs out from the centroid gives $H\le\sqrt3\log D$ for any tensor of that size. At the specified complex place take $\tau=1$. The diagonal has value $2\log D$, and $P_v(-E)\le(\sqrt3-2)\log D$. Expressing the diagonal as $Y+(-E)$ costs at most $(2+3/2)\log2$ over the maximum of the two values by the direct sum rule and the three addition maps. Therefore $P_v(Y)\ge2\log D-O(1)$. Since $F_v(Y)\le\sqrt D+D^{-2}$, we obtain $H(C)=H(Y)\ge(3/2)\log D-O(1)$.
+
+Now take $\tau=(\sqrt3-c)\log D/\log P$. At any place above a counted prime, the model has $P_v(Z)\le cn\log D$ by integrality. Its error has value at most $\sqrt3 n\log D-\tau j\log p\le cn\log D$. Finite addition costs at most $W\log2$ over the larger pressure. Divide by $n$ to get $P_v(C)\le c\log D+W\log2$. All other finite contributions to the comparison are nonpositive. The infinite contributions are at most $\tau\log\norm C_2$ in total. Apply the expectation hypothesis to $C$ for any finite set of counted primes. Their weights above each rational prime sum to one. Substitution and division prove the bound and finiteness for large $D$.
+\end{proof}
+
+The integer count tensor of \cite[Section 4]{M} meets the geometric approximation hypothesis. In that argument the nonprincipal character maps and phases belong to $\mathbb Q(i,\zeta_{q-1})$. The real normalization $(q-1)/V$ used over $\C$ there must here be replaced by $(q-1)/\lfloor V\rfloor$. By its Fourier estimate we may take the original error at most $D^{-3}$, and rounding costs $O(\sqrt D/V)=o(D^{-3})$, since $V\asymp N/\log^3 N$ and $D=q-2$ grows polylogarithmically. Thus $\log\norm C_2\le\log N+O(\log\log N)$ applies to the original integral coordinates. The proposition concerns models of low geometric value. For slice-rank losses the determinant argument of \cite{M} is unconditional and uses a different hypothesis on the models.
+
+\section{Limits of the obstruction}
+A product comparison automatic for every sign pattern in a family cannot distinguish arithmetic signs from an arbitrary replacement by itself. This leaves open the use of independent local estimates, marked operators or constructions outside that family. Even on three sites the matrix threshold need not exhaust the geometric value. The coefficient argument also spends a factor of $\sqrt r$ at infinity for one intermediate map. Repeating that expense for several intermediate sites is not justified by \eqref{mat}. No general impossibility theorem for methods of arithmetic tensor geometry is asserted.
+
+\section*{Provenance and status}
+This is a working paper in the \href{https://github.com/xiaowang52421/parity-tensors}{Parity tensors repository}. OpenAI Codex participated substantially in the research, derivations, literature searches, drafting and verification. The arguments are offered for independent checking. They have not undergone external peer review. No individual authorship, institutional endorsement or claim of priority is asserted.
+
+\begin{thebibliography}{9}
+\bibitem{ALP} J. Alman, B. Li and K. Pratt, \emph{The edge of the asymptotic spectrum of tensors}, \href{https://arxiv.org/abs/2604.01386v2}{arXiv:2604.01386v2} (2026).
+\bibitem{CLZ} M. Christandl, V. Lysikov and J. Zuiddam, \emph{Weighted slice rank and a minimax correspondence to Strassen's spectra}, J. Math. Pures Appl. 172 (2023), 299--329, \href{https://arxiv.org/abs/2012.14412}{arXiv:2012.14412}.
+\bibitem{F} H. Flanders, \emph{On spaces of linear transformations with bounded rank}, J. London Math. Soc. 37 (1962), 10--16, \href{https://doi.org/10.1112/jlms/s1-37.1.10}{doi:10.1112/jlms/s1-37.1.10}.
+\bibitem{A} OpenAI, \emph{Adelic comparison for tensors and Hodge filtrations}, preprint dated 9 December 2026, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf}{repository snapshot, 11 December directory}. Theorem A.1 supplies the proposed functional rules.
+\bibitem{E} OpenAI, \emph{Euclidean geometry in the asymptotic spectrum of tensors}, \href{https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026}{November 2026 preprint}. Context only.
+\bibitem{S} V. Strassen, \emph{Degeneration and complexity of bilinear maps: some asymptotic spectra}, J. Reine Angew. Math. 413 (1991), 127--180, \href{https://doi.org/10.1515/crll.1991.413.127}{doi:10.1515/crll.1991.413.127}.
+\bibitem{R} \href{https://github.com/xiaowang52421/parity-tensors/blob/bc8a2c7939f7873c4ead09d7f6710e16af8421e1/notes/reference-tensors.md}{\emph{Reference tensors for counting opposite signs}}, accompanying note, 14 December 2026.
+\bibitem{M} \href{https://github.com/xiaowang52421/parity-tensors/blob/e2977505f3ae1c854c09d00520f697e873141808/papers/slice.pdf}{\emph{Simultaneous slice-rank losses at several primes}}, companion working paper, version 1, 14 December 2026.
+\bibitem{P} \href{https://github.com/xiaowang52421/parity-tensors/blob/fdb6f29c8aad8b9bec5aa128edff145ed9a10155/papers/profile.pdf}{\emph{Large prime divisors of reflected primes}}, companion working paper, version 1, 14 December 2026.
+\end{thebibliography}
+\end{document}

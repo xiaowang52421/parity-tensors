@@ -8,12 +8,14 @@ How much information about signs survives a change of basis? The motivating tabl
 
 2. **Large prime divisors of reflected primes** · [PDF](papers/profile.pdf) · [LaTeX](papers/profile.tex). A marked Poisson law and the cost of matching opposite signs. This working paper gives complete paper arguments using cited theorems. The first-order estimate in §3 uses classical prime distribution estimates. The critical law in §4 uses [Bienvenu, Theorem 1.3](https://arxiv.org/pdf/1607.06625) with growing coefficients. Sections 5–6 use that law. The errors are averaged over even targets. No prime-tuples conjecture, tensor comparison or individual-target asymptotic is assumed. This work has not been externally refereed.
 
+3. **Three-site tensor comparisons from local rules** · [PDF](papers/comparison.pdf) · [LaTeX](papers/comparison.tex). This paper states its hypotheses explicitly. Sections 2–4 derive pointwise comparisons for collinear sites and for a specified family on triangles from local rules and the scalar product formula. A color defect at 2 can distinguish mixed rows, but the product inequality holds for every sign assignment in the family. Section 5 separately assumes the distributional comparison in [OpenAI, Theorem A.1](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/Adelic-comparison-for-tensors-and-Hodge-filtrations-December-11-2026/paper.pdf). This is conditional work. It does not verify existence of the functionals.
+
 Build each paper from its directory with Tectonic 0.17 or XeLaTeX with the standard AMS and fontspec packages. Run XeLaTeX twice for references. All citations are included in the source.
 
 ## Results and status
 
 * [Reference tensors for counting opposite signs](notes/reference-tensors.md) proves an orbit classification for a specific family, a fixed-support rank test, two-sided matching inequalities and a deterministic obstruction to uniformity on primorials. The proofs are elementary. The general methods are classical and no claim of priority is made.
-* [Lean sources](lean/) include six formal statements from that note and an arithmetic counting lemma from the determinant paper, as detailed below.
+* [Lean sources](lean/) include six formal statements from that note and finite steps in the determinant and comparison arguments, as detailed below.
 * [Finite tests](experiments/reference.py) check projective triples, profile decoding and reflected counts. They do not establish an asymptotic estimate.
 
 The distinction among detecting a sign, measuring an imbalance, and independently proving cancellation is central. No solution of strong Goldbach or general sieve parity claim is offered.
@@ -55,6 +57,15 @@ python -B experiments/profile.py
 
 The first command independently checks the two smallest tables with direct Python factorization. The second also recomputes the full integer table through $N=2^{31}$. In both runs the script verifies 104 odd-prime local factor identities and the random-walk recurrence through 512 steps in rational arithmetic. The table columns after N count all hits, the signed total, prime complements, the size and signed sum of row 1, prime singletons, unmatched entries, repeated prime rows and prime rows of size greater than eight. The program also reports histograms for sizes two through eight. The prime sum for the diagnostic approximation to $c(N)$ is cut off at $2^{20}$ before adjusting for prime factors of N. Decimal outputs are approximations. The fifteen targets were chosen explicitly, with powers of two and nearby targets overrepresented. They illustrate finite counting and give no statistical validation of an average theorem.
 
+### Checking the local comparisons
+
+~~~sh
+python -B experiments/collinear.py
+python -B experiments/pressure.py
+~~~
+
+The [matrix-space script](experiments/collinear.py) checks 1,245 nonzero subspaces over the field with five elements in shapes 2 by 2, 1 by 3 and 3 by 1. It also tests a skew-symmetric example and 164 multivariate coefficient extractions. The [label script](experiments/pressure.py) checks triangular projections on five block configurations, 17,576 pairs of equal-weight binary words and rational enclosures for the two-color inequality. These are checks of individual algebraic steps. No functional is numerically sampled.
+
 ### Formal scope
 
 In a prepared Mathlib checkout for Lean 4.36.0, run the following command using the absolute path to this repository. The script does not fetch or modify the dependency environment.
@@ -68,7 +79,9 @@ Alternatively provide an explicit Lean binary as the script's first argument wit
 * [Matching.lean](lean/Matching.lean) proves the per-row identity and its sum over a finite set with integer entries. Realizing pairs by an injection is explained in the note.
 * [RankLock.lean](lean/RankLock.lean) proves label independence over the rationals, the exact rank of the diagonal-slot flattening indexed by present row/color labels, invariance under invertible pre- and postcomposition, and primality of a rough multiplier greater than one and at most the square of the cutoff.
 * [Occupation.lean](lean/Occupation.lean) sums the slot bounds in the proof of Theorem 1.1 of the determinant paper. The invariant-theoretic input and the analytic application are not formalized.
-* The verifier checks the printed dependency list of every named theorem against the standard Lean axioms of propositional extensionality, choice and quotient soundness. The full orbit classification, real inequalities and analytic implications are paper arguments.
+* * [Obstructions.lean](lean/Obstructions.lean) proves the rigidity of a type projection with strictly ordered scores, three order constraints for a multiplicative label and an obstruction to diagonal rescaling. It does not formalize the adelic comparison.
+
+The verifier checks the printed dependency list of every named theorem against the standard Lean axioms of propositional extensionality, choice and quotient soundness. The full orbit classification, real inequalities and analytic implications are paper arguments.
 
 ## Attribution
 
